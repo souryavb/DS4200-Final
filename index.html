@@ -267,12 +267,12 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 18px;
 <!-- ===================== DATA ===================== -->
 <section id="data" class="prose">
   <h2>The data</h2>
-  <p>We use the <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j/about_data">DOHMH New York City Restaurant Inspection Results</a> dataset from NYC Open Data. The raw export has 294,327 rows and 27 columns, with one row for each violation cited at an inspection. Its attributes include the restaurant ID (CAMIS) and name, borough, ZIP code, cuisine type, inspection date and type, violation code and description, a critical flag, the inspection score, the grade, and latitude and longitude.</p>
+  <p>We use the <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j/about_data">DOHMH New York City Restaurant Inspection Results</a> dataset from NYC Open Data. The raw export has 294,422 rows and 27 columns, with one row for each violation cited at an inspection. Its attributes include the restaurant ID (CAMIS) and name, borough, ZIP code, cuisine type, inspection date and type, violation code and description, a critical flag, the inspection score, the grade, and latitude and longitude.</p>
   <p>We kept only <strong>initial inspections</strong> (routine cycle inspections and pre-permit operational inspections) between January 2024 and November 2026 that have a score and a valid borough. Initial inspections are unannounced and happen long after the previous visit, which makes them the best picture of a restaurant’s usual conditions (Wong et al., 2015). Reinspections were left out because restaurants know they are coming. We then collapsed the violation rows to one record per restaurant per inspection date and added new features: whether the score was in the A range, the month, and the share of each inspection’s violations that were critical.</p>
 
   <div class="facts">
-    <div><b>48,004</b><span>initial inspections</span></div>
-    <div><b>26,500</b><span>restaurants</span></div>
+    <div><b>48,045</b><span>initial inspections</span></div>
+    <div><b>26,503</b><span>restaurants</span></div>
     <div><b>90</b><span>cuisine types</span></div>
     <div><b>18.7</b><span>average score (B range)</span></div>
   </div>
