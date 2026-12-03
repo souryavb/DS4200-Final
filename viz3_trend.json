@@ -1,0 +1,1883 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    },
+    "axis": {
+      "domainColor": "#c2c2c2",
+      "gridColor": "#e7e7e7",
+      "labelColor": "#666666",
+      "labelFontSize": 11,
+      "tickColor": "#c2c2c2",
+      "titleColor": "#666666",
+      "titleFontSize": 12
+    },
+    "font": "system-ui, -apple-system, Segoe UI, sans-serif",
+    "legend": {
+      "labelColor": "#191919",
+      "symbolStrokeWidth": 3,
+      "symbolType": "stroke",
+      "titleColor": "#666666"
+    },
+    "title": {
+      "color": "#191919",
+      "fontSize": 16,
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 12
+    }
+  },
+  "vconcat": [
+    {
+      "layer": [
+        {
+          "data": {
+            "name": "data-2069a451fc04196257656b74f4f7b55f"
+          },
+          "mark": {
+            "type": "rule",
+            "color": "#9c9c9c",
+            "strokeDash": [
+              4,
+              4
+            ]
+          },
+          "encoding": {
+            "y": {
+              "field": "y",
+              "scale": {
+                "domain": [
+                  12,
+                  28
+                ],
+                "zero": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "data": {
+            "name": "data-18a582a5ad04698cad49043b43e69c5d"
+          },
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "color": "#666666",
+            "dx": 4,
+            "dy": -7,
+            "fontSize": 11
+          },
+          "encoding": {
+            "text": {
+              "field": "t",
+              "type": "nominal"
+            },
+            "x": {
+              "value": 0
+            },
+            "y": {
+              "field": "y",
+              "scale": {
+                "domain": [
+                  12,
+                  28
+                ],
+                "zero": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "data": {
+            "name": "data-1567e38eb047403764ee63cb8200c08d"
+          },
+          "mark": {
+            "type": "line",
+            "clip": true,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "color": {
+              "field": "borough",
+              "legend": {
+                "orient": "right",
+                "title": "Borough"
+              },
+              "scale": {
+                "domain": [
+                  "Manhattan",
+                  "Brooklyn",
+                  "Queens",
+                  "Bronx",
+                  "Staten Island"
+                ],
+                "range": [
+                  "#257de0",
+                  "#f47230",
+                  "#00b894",
+                  "#f2a600",
+                  "#ee7fac"
+                ]
+              },
+              "sort": [
+                "Manhattan",
+                "Brooklyn",
+                "Queens",
+                "Bronx",
+                "Staten Island"
+              ],
+              "type": "nominal"
+            },
+            "opacity": {
+              "condition": {
+                "test": "boro_pick == null || datum.borough == boro_pick",
+                "value": 1
+              },
+              "value": 0.12
+            },
+            "strokeWidth": {
+              "condition": {
+                "test": "boro_pick == null || datum.borough == boro_pick",
+                "value": 2.5
+              },
+              "value": 1.5
+            },
+            "x": {
+              "axis": {
+                "format": "%b %Y",
+                "grid": false,
+                "labelAngle": 0,
+                "tickCount": 8
+              },
+              "field": "date",
+              "scale": {
+                "domain": {
+                  "param": "time_brush"
+                }
+              },
+              "title": null,
+              "type": "temporal"
+            },
+            "y": {
+              "axis": {
+                "minExtent": 45
+              },
+              "field": "avg_score",
+              "scale": {
+                "domain": [
+                  12,
+                  28
+                ],
+                "zero": false
+              },
+              "title": "Avg. initial inspection score (lower = cleaner)",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "data": {
+            "name": "data-1567e38eb047403764ee63cb8200c08d"
+          },
+          "mark": {
+            "type": "rule",
+            "color": "#666666",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "opacity": {
+              "condition": {
+                "param": "hover",
+                "value": 0.6,
+                "empty": false
+              },
+              "value": 0
+            },
+            "tooltip": [
+              {
+                "field": "date",
+                "format": "%B %Y",
+                "title": "Month",
+                "type": "temporal"
+              },
+              {
+                "field": "Manhattan",
+                "format": ".1f",
+                "title": "Manhattan",
+                "type": "quantitative"
+              },
+              {
+                "field": "Brooklyn",
+                "format": ".1f",
+                "title": "Brooklyn",
+                "type": "quantitative"
+              },
+              {
+                "field": "Queens",
+                "format": ".1f",
+                "title": "Queens",
+                "type": "quantitative"
+              },
+              {
+                "field": "Bronx",
+                "format": ".1f",
+                "title": "Bronx",
+                "type": "quantitative"
+              },
+              {
+                "field": "Staten Island",
+                "format": ".1f",
+                "title": "Staten Island",
+                "type": "quantitative"
+              }
+            ],
+            "x": {
+              "axis": {
+                "format": "%b %Y",
+                "grid": false,
+                "labelAngle": 0,
+                "tickCount": 8
+              },
+              "field": "date",
+              "scale": {
+                "domain": {
+                  "param": "time_brush"
+                }
+              },
+              "title": null,
+              "type": "temporal"
+            }
+          },
+          "name": "view_c8b8b46448413bcf_0",
+          "transform": [
+            {
+              "pivot": "borough",
+              "value": "avg_score",
+              "groupby": [
+                "date"
+              ]
+            }
+          ]
+        },
+        {
+          "data": {
+            "name": "data-1567e38eb047403764ee63cb8200c08d"
+          },
+          "mark": {
+            "type": "circle",
+            "clip": true,
+            "size": 70,
+            "stroke": "white",
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "color": {
+              "field": "borough",
+              "legend": null,
+              "scale": {
+                "domain": [
+                  "Manhattan",
+                  "Brooklyn",
+                  "Queens",
+                  "Bronx",
+                  "Staten Island"
+                ],
+                "range": [
+                  "#257de0",
+                  "#f47230",
+                  "#00b894",
+                  "#f2a600",
+                  "#ee7fac"
+                ]
+              },
+              "type": "nominal"
+            },
+            "opacity": {
+              "condition": {
+                "param": "hover",
+                "value": 1,
+                "empty": false
+              },
+              "value": 0
+            },
+            "x": {
+              "axis": {
+                "format": "%b %Y",
+                "grid": false,
+                "labelAngle": 0,
+                "tickCount": 8
+              },
+              "field": "date",
+              "scale": {
+                "domain": {
+                  "param": "time_brush"
+                }
+              },
+              "title": null,
+              "type": "temporal"
+            },
+            "y": {
+              "field": "avg_score",
+              "scale": {
+                "domain": [
+                  12,
+                  28
+                ],
+                "zero": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": "boro_pick == null || datum.borough == boro_pick"
+            }
+          ]
+        }
+      ],
+      "height": 320,
+      "title": {
+        "text": "How have restaurant inspection scores changed over time?",
+        "anchor": "start",
+        "subtitle": [
+          "Monthly average score on initial inspections by borough, Jan 2024 \u2013 Nov 2026.",
+          "Hover for exact values; use the dropdown below to highlight a borough."
+        ]
+      },
+      "width": 600
+    },
+    {
+      "data": {
+        "name": "data-1567e38eb047403764ee63cb8200c08d"
+      },
+      "mark": {
+        "type": "bar",
+        "color": "#9dc8f7",
+        "cornerRadiusTopLeft": 2,
+        "cornerRadiusTopRight": 2,
+        "width": 12
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "date",
+            "format": "%B %Y",
+            "title": "Month",
+            "type": "temporal"
+          },
+          {
+            "aggregate": "sum",
+            "field": "inspections",
+            "format": ",",
+            "title": "Inspections",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "axis": {
+            "format": "%b %Y",
+            "grid": false,
+            "labelAngle": 0,
+            "tickCount": 8
+          },
+          "field": "date",
+          "title": null,
+          "type": "temporal"
+        },
+        "y": {
+          "aggregate": "sum",
+          "axis": {
+            "minExtent": 45,
+            "tickCount": 2
+          },
+          "field": "inspections",
+          "title": "Inspections",
+          "type": "quantitative"
+        }
+      },
+      "height": 60,
+      "name": "view_c97220bc1fcd24df_1",
+      "title": {
+        "text": "Drag across this strip to zoom into a time window (double-click to reset)",
+        "anchor": "start",
+        "color": "#666666",
+        "fontSize": 11,
+        "fontWeight": "normal"
+      },
+      "width": 600
+    }
+  ],
+  "params": [
+    {
+      "name": "hover",
+      "select": {
+        "type": "point",
+        "clear": "pointerout",
+        "fields": [
+          "date"
+        ],
+        "nearest": true,
+        "on": "pointerover"
+      },
+      "views": [
+        "view_c8b8b46448413bcf_0"
+      ]
+    },
+    {
+      "name": "boro_pick",
+      "bind": {
+        "input": "select",
+        "options": [
+          null,
+          "Manhattan",
+          "Brooklyn",
+          "Queens",
+          "Bronx",
+          "Staten Island"
+        ],
+        "labels": [
+          "All boroughs",
+          "Manhattan",
+          "Brooklyn",
+          "Queens",
+          "Bronx",
+          "Staten Island"
+        ],
+        "name": "Highlight borough: "
+      },
+      "value": null
+    },
+    {
+      "name": "time_brush",
+      "select": {
+        "type": "interval",
+        "encodings": [
+          "x"
+        ]
+      },
+      "views": [
+        "view_c97220bc1fcd24df_1"
+      ]
+    }
+  ],
+  "spacing": 12,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-2069a451fc04196257656b74f4f7b55f": [
+      {
+        "y": 13.5
+      }
+    ],
+    "data-18a582a5ad04698cad49043b43e69c5d": [
+      {
+        "y": 13.5,
+        "t": "Grade A cutoff (score \u2264 13)"
+      }
+    ],
+    "data-1567e38eb047403764ee63cb8200c08d": [
+      {
+        "month": "2024-01",
+        "borough": "Bronx",
+        "inspections": 100,
+        "avg_score": 18.7,
+        "pct_A": 52.0,
+        "date": "2024-01-01T00:00:00"
+      },
+      {
+        "month": "2024-01",
+        "borough": "Brooklyn",
+        "inspections": 377,
+        "avg_score": 17.5,
+        "pct_A": 60.7,
+        "date": "2024-01-01T00:00:00"
+      },
+      {
+        "month": "2024-01",
+        "borough": "Manhattan",
+        "inspections": 385,
+        "avg_score": 17.5,
+        "pct_A": 58.4,
+        "date": "2024-01-01T00:00:00"
+      },
+      {
+        "month": "2024-01",
+        "borough": "Queens",
+        "inspections": 268,
+        "avg_score": 17.9,
+        "pct_A": 57.1,
+        "date": "2024-01-01T00:00:00"
+      },
+      {
+        "month": "2024-01",
+        "borough": "Staten Island",
+        "inspections": 62,
+        "avg_score": 17.8,
+        "pct_A": 54.8,
+        "date": "2024-01-01T00:00:00"
+      },
+      {
+        "month": "2024-02",
+        "borough": "Bronx",
+        "inspections": 82,
+        "avg_score": 18.2,
+        "pct_A": 48.8,
+        "date": "2024-02-01T00:00:00"
+      },
+      {
+        "month": "2024-02",
+        "borough": "Brooklyn",
+        "inspections": 217,
+        "avg_score": 17.9,
+        "pct_A": 60.4,
+        "date": "2024-02-01T00:00:00"
+      },
+      {
+        "month": "2024-02",
+        "borough": "Manhattan",
+        "inspections": 302,
+        "avg_score": 17.9,
+        "pct_A": 59.3,
+        "date": "2024-02-01T00:00:00"
+      },
+      {
+        "month": "2024-02",
+        "borough": "Queens",
+        "inspections": 170,
+        "avg_score": 18.6,
+        "pct_A": 58.8,
+        "date": "2024-02-01T00:00:00"
+      },
+      {
+        "month": "2024-02",
+        "borough": "Staten Island",
+        "inspections": 45,
+        "avg_score": 15.9,
+        "pct_A": 66.7,
+        "date": "2024-02-01T00:00:00"
+      },
+      {
+        "month": "2024-03",
+        "borough": "Bronx",
+        "inspections": 72,
+        "avg_score": 16.5,
+        "pct_A": 56.9,
+        "date": "2024-03-01T00:00:00"
+      },
+      {
+        "month": "2024-03",
+        "borough": "Brooklyn",
+        "inspections": 210,
+        "avg_score": 18.3,
+        "pct_A": 61.0,
+        "date": "2024-03-01T00:00:00"
+      },
+      {
+        "month": "2024-03",
+        "borough": "Manhattan",
+        "inspections": 257,
+        "avg_score": 18.4,
+        "pct_A": 56.4,
+        "date": "2024-03-01T00:00:00"
+      },
+      {
+        "month": "2024-03",
+        "borough": "Queens",
+        "inspections": 160,
+        "avg_score": 21.4,
+        "pct_A": 50.0,
+        "date": "2024-03-01T00:00:00"
+      },
+      {
+        "month": "2024-03",
+        "borough": "Staten Island",
+        "inspections": 43,
+        "avg_score": 15.8,
+        "pct_A": 58.1,
+        "date": "2024-03-01T00:00:00"
+      },
+      {
+        "month": "2024-04",
+        "borough": "Bronx",
+        "inspections": 133,
+        "avg_score": 16.9,
+        "pct_A": 54.9,
+        "date": "2024-04-01T00:00:00"
+      },
+      {
+        "month": "2024-04",
+        "borough": "Brooklyn",
+        "inspections": 270,
+        "avg_score": 16.0,
+        "pct_A": 62.6,
+        "date": "2024-04-01T00:00:00"
+      },
+      {
+        "month": "2024-04",
+        "borough": "Manhattan",
+        "inspections": 403,
+        "avg_score": 17.0,
+        "pct_A": 62.3,
+        "date": "2024-04-01T00:00:00"
+      },
+      {
+        "month": "2024-04",
+        "borough": "Queens",
+        "inspections": 266,
+        "avg_score": 20.1,
+        "pct_A": 54.1,
+        "date": "2024-04-01T00:00:00"
+      },
+      {
+        "month": "2024-04",
+        "borough": "Staten Island",
+        "inspections": 45,
+        "avg_score": 16.9,
+        "pct_A": 60.0,
+        "date": "2024-04-01T00:00:00"
+      },
+      {
+        "month": "2024-05",
+        "borough": "Bronx",
+        "inspections": 159,
+        "avg_score": 19.0,
+        "pct_A": 44.0,
+        "date": "2024-05-01T00:00:00"
+      },
+      {
+        "month": "2024-05",
+        "borough": "Brooklyn",
+        "inspections": 455,
+        "avg_score": 18.0,
+        "pct_A": 60.9,
+        "date": "2024-05-01T00:00:00"
+      },
+      {
+        "month": "2024-05",
+        "borough": "Manhattan",
+        "inspections": 624,
+        "avg_score": 16.9,
+        "pct_A": 61.2,
+        "date": "2024-05-01T00:00:00"
+      },
+      {
+        "month": "2024-05",
+        "borough": "Queens",
+        "inspections": 361,
+        "avg_score": 18.7,
+        "pct_A": 56.8,
+        "date": "2024-05-01T00:00:00"
+      },
+      {
+        "month": "2024-05",
+        "borough": "Staten Island",
+        "inspections": 60,
+        "avg_score": 17.9,
+        "pct_A": 53.3,
+        "date": "2024-05-01T00:00:00"
+      },
+      {
+        "month": "2024-06",
+        "borough": "Bronx",
+        "inspections": 159,
+        "avg_score": 19.0,
+        "pct_A": 55.3,
+        "date": "2024-06-01T00:00:00"
+      },
+      {
+        "month": "2024-06",
+        "borough": "Brooklyn",
+        "inspections": 502,
+        "avg_score": 18.7,
+        "pct_A": 57.8,
+        "date": "2024-06-01T00:00:00"
+      },
+      {
+        "month": "2024-06",
+        "borough": "Manhattan",
+        "inspections": 577,
+        "avg_score": 17.5,
+        "pct_A": 59.1,
+        "date": "2024-06-01T00:00:00"
+      },
+      {
+        "month": "2024-06",
+        "borough": "Queens",
+        "inspections": 373,
+        "avg_score": 19.9,
+        "pct_A": 50.9,
+        "date": "2024-06-01T00:00:00"
+      },
+      {
+        "month": "2024-06",
+        "borough": "Staten Island",
+        "inspections": 49,
+        "avg_score": 21.6,
+        "pct_A": 42.9,
+        "date": "2024-06-01T00:00:00"
+      },
+      {
+        "month": "2024-07",
+        "borough": "Bronx",
+        "inspections": 123,
+        "avg_score": 17.7,
+        "pct_A": 56.1,
+        "date": "2024-07-01T00:00:00"
+      },
+      {
+        "month": "2024-07",
+        "borough": "Brooklyn",
+        "inspections": 377,
+        "avg_score": 21.5,
+        "pct_A": 53.8,
+        "date": "2024-07-01T00:00:00"
+      },
+      {
+        "month": "2024-07",
+        "borough": "Manhattan",
+        "inspections": 576,
+        "avg_score": 18.3,
+        "pct_A": 59.2,
+        "date": "2024-07-01T00:00:00"
+      },
+      {
+        "month": "2024-07",
+        "borough": "Queens",
+        "inspections": 330,
+        "avg_score": 19.7,
+        "pct_A": 54.8,
+        "date": "2024-07-01T00:00:00"
+      },
+      {
+        "month": "2024-07",
+        "borough": "Staten Island",
+        "inspections": 67,
+        "avg_score": 20.6,
+        "pct_A": 43.3,
+        "date": "2024-07-01T00:00:00"
+      },
+      {
+        "month": "2024-08",
+        "borough": "Bronx",
+        "inspections": 63,
+        "avg_score": 18.7,
+        "pct_A": 54.0,
+        "date": "2024-08-01T00:00:00"
+      },
+      {
+        "month": "2024-08",
+        "borough": "Brooklyn",
+        "inspections": 181,
+        "avg_score": 22.7,
+        "pct_A": 50.8,
+        "date": "2024-08-01T00:00:00"
+      },
+      {
+        "month": "2024-08",
+        "borough": "Manhattan",
+        "inspections": 240,
+        "avg_score": 19.4,
+        "pct_A": 59.2,
+        "date": "2024-08-01T00:00:00"
+      },
+      {
+        "month": "2024-08",
+        "borough": "Queens",
+        "inspections": 167,
+        "avg_score": 19.4,
+        "pct_A": 59.9,
+        "date": "2024-08-01T00:00:00"
+      },
+      {
+        "month": "2024-08",
+        "borough": "Staten Island",
+        "inspections": 24,
+        "avg_score": 27.0,
+        "pct_A": 45.8,
+        "date": "2024-08-01T00:00:00"
+      },
+      {
+        "month": "2024-09",
+        "borough": "Bronx",
+        "inspections": 161,
+        "avg_score": 14.2,
+        "pct_A": 66.5,
+        "date": "2024-09-01T00:00:00"
+      },
+      {
+        "month": "2024-09",
+        "borough": "Brooklyn",
+        "inspections": 354,
+        "avg_score": 19.6,
+        "pct_A": 58.2,
+        "date": "2024-09-01T00:00:00"
+      },
+      {
+        "month": "2024-09",
+        "borough": "Manhattan",
+        "inspections": 420,
+        "avg_score": 18.6,
+        "pct_A": 57.6,
+        "date": "2024-09-01T00:00:00"
+      },
+      {
+        "month": "2024-09",
+        "borough": "Queens",
+        "inspections": 400,
+        "avg_score": 18.9,
+        "pct_A": 57.5,
+        "date": "2024-09-01T00:00:00"
+      },
+      {
+        "month": "2024-09",
+        "borough": "Staten Island",
+        "inspections": 35,
+        "avg_score": 15.6,
+        "pct_A": 57.1,
+        "date": "2024-09-01T00:00:00"
+      },
+      {
+        "month": "2024-10",
+        "borough": "Bronx",
+        "inspections": 188,
+        "avg_score": 16.1,
+        "pct_A": 61.7,
+        "date": "2024-10-01T00:00:00"
+      },
+      {
+        "month": "2024-10",
+        "borough": "Brooklyn",
+        "inspections": 541,
+        "avg_score": 18.1,
+        "pct_A": 59.0,
+        "date": "2024-10-01T00:00:00"
+      },
+      {
+        "month": "2024-10",
+        "borough": "Manhattan",
+        "inspections": 826,
+        "avg_score": 17.1,
+        "pct_A": 64.2,
+        "date": "2024-10-01T00:00:00"
+      },
+      {
+        "month": "2024-10",
+        "borough": "Queens",
+        "inspections": 478,
+        "avg_score": 19.2,
+        "pct_A": 58.2,
+        "date": "2024-10-01T00:00:00"
+      },
+      {
+        "month": "2024-10",
+        "borough": "Staten Island",
+        "inspections": 59,
+        "avg_score": 19.4,
+        "pct_A": 42.4,
+        "date": "2024-10-01T00:00:00"
+      },
+      {
+        "month": "2024-11",
+        "borough": "Bronx",
+        "inspections": 65,
+        "avg_score": 18.3,
+        "pct_A": 58.5,
+        "date": "2024-11-01T00:00:00"
+      },
+      {
+        "month": "2024-11",
+        "borough": "Brooklyn",
+        "inspections": 213,
+        "avg_score": 19.6,
+        "pct_A": 55.9,
+        "date": "2024-11-01T00:00:00"
+      },
+      {
+        "month": "2024-11",
+        "borough": "Manhattan",
+        "inspections": 387,
+        "avg_score": 16.5,
+        "pct_A": 62.5,
+        "date": "2024-11-01T00:00:00"
+      },
+      {
+        "month": "2024-11",
+        "borough": "Queens",
+        "inspections": 195,
+        "avg_score": 18.4,
+        "pct_A": 59.5,
+        "date": "2024-11-01T00:00:00"
+      },
+      {
+        "month": "2024-11",
+        "borough": "Staten Island",
+        "inspections": 21,
+        "avg_score": 14.8,
+        "pct_A": 71.4,
+        "date": "2024-11-01T00:00:00"
+      },
+      {
+        "month": "2024-12",
+        "borough": "Bronx",
+        "inspections": 88,
+        "avg_score": 18.3,
+        "pct_A": 56.8,
+        "date": "2024-12-01T00:00:00"
+      },
+      {
+        "month": "2024-12",
+        "borough": "Brooklyn",
+        "inspections": 255,
+        "avg_score": 17.5,
+        "pct_A": 62.7,
+        "date": "2024-12-01T00:00:00"
+      },
+      {
+        "month": "2024-12",
+        "borough": "Manhattan",
+        "inspections": 390,
+        "avg_score": 17.6,
+        "pct_A": 61.3,
+        "date": "2024-12-01T00:00:00"
+      },
+      {
+        "month": "2024-12",
+        "borough": "Queens",
+        "inspections": 225,
+        "avg_score": 18.8,
+        "pct_A": 56.4,
+        "date": "2024-12-01T00:00:00"
+      },
+      {
+        "month": "2024-12",
+        "borough": "Staten Island",
+        "inspections": 28,
+        "avg_score": 16.4,
+        "pct_A": 46.4,
+        "date": "2024-12-01T00:00:00"
+      },
+      {
+        "month": "2025-01",
+        "borough": "Bronx",
+        "inspections": 148,
+        "avg_score": 17.8,
+        "pct_A": 56.8,
+        "date": "2025-01-01T00:00:00"
+      },
+      {
+        "month": "2025-01",
+        "borough": "Brooklyn",
+        "inspections": 273,
+        "avg_score": 15.2,
+        "pct_A": 67.4,
+        "date": "2025-01-01T00:00:00"
+      },
+      {
+        "month": "2025-01",
+        "borough": "Manhattan",
+        "inspections": 365,
+        "avg_score": 18.5,
+        "pct_A": 59.2,
+        "date": "2025-01-01T00:00:00"
+      },
+      {
+        "month": "2025-01",
+        "borough": "Queens",
+        "inspections": 246,
+        "avg_score": 21.4,
+        "pct_A": 49.2,
+        "date": "2025-01-01T00:00:00"
+      },
+      {
+        "month": "2025-01",
+        "borough": "Staten Island",
+        "inspections": 27,
+        "avg_score": 16.3,
+        "pct_A": 55.6,
+        "date": "2025-01-01T00:00:00"
+      },
+      {
+        "month": "2025-02",
+        "borough": "Bronx",
+        "inspections": 120,
+        "avg_score": 17.8,
+        "pct_A": 57.5,
+        "date": "2025-02-01T00:00:00"
+      },
+      {
+        "month": "2025-02",
+        "borough": "Brooklyn",
+        "inspections": 192,
+        "avg_score": 15.9,
+        "pct_A": 63.5,
+        "date": "2025-02-01T00:00:00"
+      },
+      {
+        "month": "2025-02",
+        "borough": "Manhattan",
+        "inspections": 324,
+        "avg_score": 14.5,
+        "pct_A": 63.6,
+        "date": "2025-02-01T00:00:00"
+      },
+      {
+        "month": "2025-02",
+        "borough": "Queens",
+        "inspections": 211,
+        "avg_score": 20.5,
+        "pct_A": 55.5,
+        "date": "2025-02-01T00:00:00"
+      },
+      {
+        "month": "2025-02",
+        "borough": "Staten Island",
+        "inspections": 14,
+        "avg_score": 23.3,
+        "pct_A": 35.7,
+        "date": "2025-02-01T00:00:00"
+      },
+      {
+        "month": "2025-03",
+        "borough": "Bronx",
+        "inspections": 142,
+        "avg_score": 19.2,
+        "pct_A": 52.8,
+        "date": "2025-03-01T00:00:00"
+      },
+      {
+        "month": "2025-03",
+        "borough": "Brooklyn",
+        "inspections": 326,
+        "avg_score": 18.0,
+        "pct_A": 59.5,
+        "date": "2025-03-01T00:00:00"
+      },
+      {
+        "month": "2025-03",
+        "borough": "Manhattan",
+        "inspections": 534,
+        "avg_score": 21.0,
+        "pct_A": 50.0,
+        "date": "2025-03-01T00:00:00"
+      },
+      {
+        "month": "2025-03",
+        "borough": "Queens",
+        "inspections": 361,
+        "avg_score": 22.9,
+        "pct_A": 47.4,
+        "date": "2025-03-01T00:00:00"
+      },
+      {
+        "month": "2025-03",
+        "borough": "Staten Island",
+        "inspections": 30,
+        "avg_score": 16.7,
+        "pct_A": 56.7,
+        "date": "2025-03-01T00:00:00"
+      },
+      {
+        "month": "2025-04",
+        "borough": "Bronx",
+        "inspections": 129,
+        "avg_score": 18.5,
+        "pct_A": 55.0,
+        "date": "2025-04-01T00:00:00"
+      },
+      {
+        "month": "2025-04",
+        "borough": "Brooklyn",
+        "inspections": 288,
+        "avg_score": 19.7,
+        "pct_A": 52.1,
+        "date": "2025-04-01T00:00:00"
+      },
+      {
+        "month": "2025-04",
+        "borough": "Manhattan",
+        "inspections": 517,
+        "avg_score": 19.6,
+        "pct_A": 56.9,
+        "date": "2025-04-01T00:00:00"
+      },
+      {
+        "month": "2025-04",
+        "borough": "Queens",
+        "inspections": 301,
+        "avg_score": 23.0,
+        "pct_A": 47.2,
+        "date": "2025-04-01T00:00:00"
+      },
+      {
+        "month": "2025-04",
+        "borough": "Staten Island",
+        "inspections": 37,
+        "avg_score": 18.6,
+        "pct_A": 51.4,
+        "date": "2025-04-01T00:00:00"
+      },
+      {
+        "month": "2025-05",
+        "borough": "Bronx",
+        "inspections": 161,
+        "avg_score": 17.1,
+        "pct_A": 58.4,
+        "date": "2025-05-01T00:00:00"
+      },
+      {
+        "month": "2025-05",
+        "borough": "Brooklyn",
+        "inspections": 366,
+        "avg_score": 17.6,
+        "pct_A": 62.8,
+        "date": "2025-05-01T00:00:00"
+      },
+      {
+        "month": "2025-05",
+        "borough": "Manhattan",
+        "inspections": 535,
+        "avg_score": 16.1,
+        "pct_A": 64.3,
+        "date": "2025-05-01T00:00:00"
+      },
+      {
+        "month": "2025-05",
+        "borough": "Queens",
+        "inspections": 362,
+        "avg_score": 21.2,
+        "pct_A": 51.1,
+        "date": "2025-05-01T00:00:00"
+      },
+      {
+        "month": "2025-05",
+        "borough": "Staten Island",
+        "inspections": 44,
+        "avg_score": 20.5,
+        "pct_A": 34.1,
+        "date": "2025-05-01T00:00:00"
+      },
+      {
+        "month": "2025-06",
+        "borough": "Bronx",
+        "inspections": 94,
+        "avg_score": 20.4,
+        "pct_A": 52.1,
+        "date": "2025-06-01T00:00:00"
+      },
+      {
+        "month": "2025-06",
+        "borough": "Brooklyn",
+        "inspections": 314,
+        "avg_score": 20.3,
+        "pct_A": 54.5,
+        "date": "2025-06-01T00:00:00"
+      },
+      {
+        "month": "2025-06",
+        "borough": "Manhattan",
+        "inspections": 475,
+        "avg_score": 19.7,
+        "pct_A": 56.0,
+        "date": "2025-06-01T00:00:00"
+      },
+      {
+        "month": "2025-06",
+        "borough": "Queens",
+        "inspections": 289,
+        "avg_score": 18.6,
+        "pct_A": 58.8,
+        "date": "2025-06-01T00:00:00"
+      },
+      {
+        "month": "2025-06",
+        "borough": "Staten Island",
+        "inspections": 36,
+        "avg_score": 18.1,
+        "pct_A": 47.2,
+        "date": "2025-06-01T00:00:00"
+      },
+      {
+        "month": "2025-07",
+        "borough": "Bronx",
+        "inspections": 96,
+        "avg_score": 20.2,
+        "pct_A": 53.1,
+        "date": "2025-07-01T00:00:00"
+      },
+      {
+        "month": "2025-07",
+        "borough": "Brooklyn",
+        "inspections": 285,
+        "avg_score": 21.0,
+        "pct_A": 57.2,
+        "date": "2025-07-01T00:00:00"
+      },
+      {
+        "month": "2025-07",
+        "borough": "Manhattan",
+        "inspections": 544,
+        "avg_score": 19.2,
+        "pct_A": 58.3,
+        "date": "2025-07-01T00:00:00"
+      },
+      {
+        "month": "2025-07",
+        "borough": "Queens",
+        "inspections": 277,
+        "avg_score": 21.8,
+        "pct_A": 46.9,
+        "date": "2025-07-01T00:00:00"
+      },
+      {
+        "month": "2025-07",
+        "borough": "Staten Island",
+        "inspections": 43,
+        "avg_score": 19.2,
+        "pct_A": 48.8,
+        "date": "2025-07-01T00:00:00"
+      },
+      {
+        "month": "2025-08",
+        "borough": "Bronx",
+        "inspections": 64,
+        "avg_score": 16.6,
+        "pct_A": 62.5,
+        "date": "2025-08-01T00:00:00"
+      },
+      {
+        "month": "2025-08",
+        "borough": "Brooklyn",
+        "inspections": 292,
+        "avg_score": 20.2,
+        "pct_A": 60.3,
+        "date": "2025-08-01T00:00:00"
+      },
+      {
+        "month": "2025-08",
+        "borough": "Manhattan",
+        "inspections": 384,
+        "avg_score": 17.7,
+        "pct_A": 62.0,
+        "date": "2025-08-01T00:00:00"
+      },
+      {
+        "month": "2025-08",
+        "borough": "Queens",
+        "inspections": 260,
+        "avg_score": 21.6,
+        "pct_A": 50.8,
+        "date": "2025-08-01T00:00:00"
+      },
+      {
+        "month": "2025-08",
+        "borough": "Staten Island",
+        "inspections": 49,
+        "avg_score": 18.7,
+        "pct_A": 63.3,
+        "date": "2025-08-01T00:00:00"
+      },
+      {
+        "month": "2025-09",
+        "borough": "Bronx",
+        "inspections": 118,
+        "avg_score": 19.0,
+        "pct_A": 53.4,
+        "date": "2025-09-01T00:00:00"
+      },
+      {
+        "month": "2025-09",
+        "borough": "Brooklyn",
+        "inspections": 281,
+        "avg_score": 17.9,
+        "pct_A": 60.5,
+        "date": "2025-09-01T00:00:00"
+      },
+      {
+        "month": "2025-09",
+        "borough": "Manhattan",
+        "inspections": 471,
+        "avg_score": 18.0,
+        "pct_A": 60.1,
+        "date": "2025-09-01T00:00:00"
+      },
+      {
+        "month": "2025-09",
+        "borough": "Queens",
+        "inspections": 302,
+        "avg_score": 18.4,
+        "pct_A": 60.3,
+        "date": "2025-09-01T00:00:00"
+      },
+      {
+        "month": "2025-09",
+        "borough": "Staten Island",
+        "inspections": 66,
+        "avg_score": 16.3,
+        "pct_A": 51.5,
+        "date": "2025-09-01T00:00:00"
+      },
+      {
+        "month": "2025-10",
+        "borough": "Bronx",
+        "inspections": 149,
+        "avg_score": 18.6,
+        "pct_A": 56.4,
+        "date": "2025-10-01T00:00:00"
+      },
+      {
+        "month": "2025-10",
+        "borough": "Brooklyn",
+        "inspections": 400,
+        "avg_score": 18.4,
+        "pct_A": 60.5,
+        "date": "2025-10-01T00:00:00"
+      },
+      {
+        "month": "2025-10",
+        "borough": "Manhattan",
+        "inspections": 522,
+        "avg_score": 17.8,
+        "pct_A": 61.9,
+        "date": "2025-10-01T00:00:00"
+      },
+      {
+        "month": "2025-10",
+        "borough": "Queens",
+        "inspections": 291,
+        "avg_score": 20.1,
+        "pct_A": 56.4,
+        "date": "2025-10-01T00:00:00"
+      },
+      {
+        "month": "2025-10",
+        "borough": "Staten Island",
+        "inspections": 53,
+        "avg_score": 16.9,
+        "pct_A": 58.5,
+        "date": "2025-10-01T00:00:00"
+      },
+      {
+        "month": "2025-11",
+        "borough": "Bronx",
+        "inspections": 131,
+        "avg_score": 16.1,
+        "pct_A": 64.9,
+        "date": "2025-11-01T00:00:00"
+      },
+      {
+        "month": "2025-11",
+        "borough": "Brooklyn",
+        "inspections": 409,
+        "avg_score": 17.3,
+        "pct_A": 59.7,
+        "date": "2025-11-01T00:00:00"
+      },
+      {
+        "month": "2025-11",
+        "borough": "Manhattan",
+        "inspections": 459,
+        "avg_score": 16.2,
+        "pct_A": 63.8,
+        "date": "2025-11-01T00:00:00"
+      },
+      {
+        "month": "2025-11",
+        "borough": "Queens",
+        "inspections": 330,
+        "avg_score": 18.1,
+        "pct_A": 58.5,
+        "date": "2025-11-01T00:00:00"
+      },
+      {
+        "month": "2025-11",
+        "borough": "Staten Island",
+        "inspections": 47,
+        "avg_score": 17.7,
+        "pct_A": 57.4,
+        "date": "2025-11-01T00:00:00"
+      },
+      {
+        "month": "2025-12",
+        "borough": "Bronx",
+        "inspections": 218,
+        "avg_score": 16.6,
+        "pct_A": 61.5,
+        "date": "2025-12-01T00:00:00"
+      },
+      {
+        "month": "2025-12",
+        "borough": "Brooklyn",
+        "inspections": 535,
+        "avg_score": 18.0,
+        "pct_A": 60.7,
+        "date": "2025-12-01T00:00:00"
+      },
+      {
+        "month": "2025-12",
+        "borough": "Manhattan",
+        "inspections": 732,
+        "avg_score": 16.9,
+        "pct_A": 63.1,
+        "date": "2025-12-01T00:00:00"
+      },
+      {
+        "month": "2025-12",
+        "borough": "Queens",
+        "inspections": 545,
+        "avg_score": 19.1,
+        "pct_A": 54.9,
+        "date": "2025-12-01T00:00:00"
+      },
+      {
+        "month": "2025-12",
+        "borough": "Staten Island",
+        "inspections": 72,
+        "avg_score": 15.2,
+        "pct_A": 61.1,
+        "date": "2025-12-01T00:00:00"
+      },
+      {
+        "month": "2026-01",
+        "borough": "Bronx",
+        "inspections": 115,
+        "avg_score": 17.2,
+        "pct_A": 53.9,
+        "date": "2026-01-01T00:00:00"
+      },
+      {
+        "month": "2026-01",
+        "borough": "Brooklyn",
+        "inspections": 383,
+        "avg_score": 17.0,
+        "pct_A": 59.8,
+        "date": "2026-01-01T00:00:00"
+      },
+      {
+        "month": "2026-01",
+        "borough": "Manhattan",
+        "inspections": 530,
+        "avg_score": 17.7,
+        "pct_A": 61.9,
+        "date": "2026-01-01T00:00:00"
+      },
+      {
+        "month": "2026-01",
+        "borough": "Queens",
+        "inspections": 340,
+        "avg_score": 18.5,
+        "pct_A": 57.6,
+        "date": "2026-01-01T00:00:00"
+      },
+      {
+        "month": "2026-01",
+        "borough": "Staten Island",
+        "inspections": 47,
+        "avg_score": 16.7,
+        "pct_A": 53.2,
+        "date": "2026-01-01T00:00:00"
+      },
+      {
+        "month": "2026-02",
+        "borough": "Bronx",
+        "inspections": 116,
+        "avg_score": 17.3,
+        "pct_A": 62.9,
+        "date": "2026-02-01T00:00:00"
+      },
+      {
+        "month": "2026-02",
+        "borough": "Brooklyn",
+        "inspections": 347,
+        "avg_score": 17.8,
+        "pct_A": 64.6,
+        "date": "2026-02-01T00:00:00"
+      },
+      {
+        "month": "2026-02",
+        "borough": "Manhattan",
+        "inspections": 518,
+        "avg_score": 16.9,
+        "pct_A": 60.4,
+        "date": "2026-02-01T00:00:00"
+      },
+      {
+        "month": "2026-02",
+        "borough": "Queens",
+        "inspections": 319,
+        "avg_score": 17.1,
+        "pct_A": 60.5,
+        "date": "2026-02-01T00:00:00"
+      },
+      {
+        "month": "2026-02",
+        "borough": "Staten Island",
+        "inspections": 61,
+        "avg_score": 16.7,
+        "pct_A": 50.8,
+        "date": "2026-02-01T00:00:00"
+      },
+      {
+        "month": "2026-03",
+        "borough": "Bronx",
+        "inspections": 132,
+        "avg_score": 16.4,
+        "pct_A": 64.4,
+        "date": "2026-03-01T00:00:00"
+      },
+      {
+        "month": "2026-03",
+        "borough": "Brooklyn",
+        "inspections": 443,
+        "avg_score": 17.1,
+        "pct_A": 65.0,
+        "date": "2026-03-01T00:00:00"
+      },
+      {
+        "month": "2026-03",
+        "borough": "Manhattan",
+        "inspections": 695,
+        "avg_score": 17.2,
+        "pct_A": 63.3,
+        "date": "2026-03-01T00:00:00"
+      },
+      {
+        "month": "2026-03",
+        "borough": "Queens",
+        "inspections": 398,
+        "avg_score": 18.8,
+        "pct_A": 57.3,
+        "date": "2026-03-01T00:00:00"
+      },
+      {
+        "month": "2026-03",
+        "borough": "Staten Island",
+        "inspections": 72,
+        "avg_score": 21.4,
+        "pct_A": 44.4,
+        "date": "2026-03-01T00:00:00"
+      },
+      {
+        "month": "2026-04",
+        "borough": "Bronx",
+        "inspections": 148,
+        "avg_score": 18.9,
+        "pct_A": 61.5,
+        "date": "2026-04-01T00:00:00"
+      },
+      {
+        "month": "2026-04",
+        "borough": "Brooklyn",
+        "inspections": 450,
+        "avg_score": 18.6,
+        "pct_A": 60.0,
+        "date": "2026-04-01T00:00:00"
+      },
+      {
+        "month": "2026-04",
+        "borough": "Manhattan",
+        "inspections": 740,
+        "avg_score": 18.5,
+        "pct_A": 59.1,
+        "date": "2026-04-01T00:00:00"
+      },
+      {
+        "month": "2026-04",
+        "borough": "Queens",
+        "inspections": 376,
+        "avg_score": 18.7,
+        "pct_A": 54.3,
+        "date": "2026-04-01T00:00:00"
+      },
+      {
+        "month": "2026-04",
+        "borough": "Staten Island",
+        "inspections": 60,
+        "avg_score": 18.5,
+        "pct_A": 58.3,
+        "date": "2026-04-01T00:00:00"
+      },
+      {
+        "month": "2026-05",
+        "borough": "Bronx",
+        "inspections": 146,
+        "avg_score": 20.4,
+        "pct_A": 53.4,
+        "date": "2026-05-01T00:00:00"
+      },
+      {
+        "month": "2026-05",
+        "borough": "Brooklyn",
+        "inspections": 395,
+        "avg_score": 20.2,
+        "pct_A": 52.7,
+        "date": "2026-05-01T00:00:00"
+      },
+      {
+        "month": "2026-05",
+        "borough": "Manhattan",
+        "inspections": 599,
+        "avg_score": 19.7,
+        "pct_A": 53.4,
+        "date": "2026-05-01T00:00:00"
+      },
+      {
+        "month": "2026-05",
+        "borough": "Queens",
+        "inspections": 314,
+        "avg_score": 21.9,
+        "pct_A": 48.7,
+        "date": "2026-05-01T00:00:00"
+      },
+      {
+        "month": "2026-05",
+        "borough": "Staten Island",
+        "inspections": 61,
+        "avg_score": 18.4,
+        "pct_A": 49.2,
+        "date": "2026-05-01T00:00:00"
+      },
+      {
+        "month": "2026-06",
+        "borough": "Bronx",
+        "inspections": 128,
+        "avg_score": 20.6,
+        "pct_A": 50.0,
+        "date": "2026-06-01T00:00:00"
+      },
+      {
+        "month": "2026-06",
+        "borough": "Brooklyn",
+        "inspections": 435,
+        "avg_score": 20.6,
+        "pct_A": 54.5,
+        "date": "2026-06-01T00:00:00"
+      },
+      {
+        "month": "2026-06",
+        "borough": "Manhattan",
+        "inspections": 549,
+        "avg_score": 18.7,
+        "pct_A": 56.8,
+        "date": "2026-06-01T00:00:00"
+      },
+      {
+        "month": "2026-06",
+        "borough": "Queens",
+        "inspections": 355,
+        "avg_score": 21.8,
+        "pct_A": 50.4,
+        "date": "2026-06-01T00:00:00"
+      },
+      {
+        "month": "2026-06",
+        "borough": "Staten Island",
+        "inspections": 61,
+        "avg_score": 16.7,
+        "pct_A": 57.4,
+        "date": "2026-06-01T00:00:00"
+      },
+      {
+        "month": "2026-07",
+        "borough": "Bronx",
+        "inspections": 201,
+        "avg_score": 21.0,
+        "pct_A": 47.8,
+        "date": "2026-07-01T00:00:00"
+      },
+      {
+        "month": "2026-07",
+        "borough": "Brooklyn",
+        "inspections": 415,
+        "avg_score": 21.9,
+        "pct_A": 50.1,
+        "date": "2026-07-01T00:00:00"
+      },
+      {
+        "month": "2026-07",
+        "borough": "Manhattan",
+        "inspections": 633,
+        "avg_score": 20.7,
+        "pct_A": 52.4,
+        "date": "2026-07-01T00:00:00"
+      },
+      {
+        "month": "2026-07",
+        "borough": "Queens",
+        "inspections": 387,
+        "avg_score": 21.9,
+        "pct_A": 48.8,
+        "date": "2026-07-01T00:00:00"
+      },
+      {
+        "month": "2026-07",
+        "borough": "Staten Island",
+        "inspections": 43,
+        "avg_score": 16.2,
+        "pct_A": 55.8,
+        "date": "2026-07-01T00:00:00"
+      },
+      {
+        "month": "2026-08",
+        "borough": "Bronx",
+        "inspections": 171,
+        "avg_score": 18.9,
+        "pct_A": 55.6,
+        "date": "2026-08-01T00:00:00"
+      },
+      {
+        "month": "2026-08",
+        "borough": "Brooklyn",
+        "inspections": 452,
+        "avg_score": 19.6,
+        "pct_A": 58.0,
+        "date": "2026-08-01T00:00:00"
+      },
+      {
+        "month": "2026-08",
+        "borough": "Manhattan",
+        "inspections": 656,
+        "avg_score": 18.8,
+        "pct_A": 56.6,
+        "date": "2026-08-01T00:00:00"
+      },
+      {
+        "month": "2026-08",
+        "borough": "Queens",
+        "inspections": 487,
+        "avg_score": 22.1,
+        "pct_A": 49.7,
+        "date": "2026-08-01T00:00:00"
+      },
+      {
+        "month": "2026-08",
+        "borough": "Staten Island",
+        "inspections": 43,
+        "avg_score": 18.2,
+        "pct_A": 44.2,
+        "date": "2026-08-01T00:00:00"
+      },
+      {
+        "month": "2026-09",
+        "borough": "Bronx",
+        "inspections": 139,
+        "avg_score": 20.8,
+        "pct_A": 54.7,
+        "date": "2026-09-01T00:00:00"
+      },
+      {
+        "month": "2026-09",
+        "borough": "Brooklyn",
+        "inspections": 468,
+        "avg_score": 19.1,
+        "pct_A": 56.6,
+        "date": "2026-09-01T00:00:00"
+      },
+      {
+        "month": "2026-09",
+        "borough": "Manhattan",
+        "inspections": 661,
+        "avg_score": 19.6,
+        "pct_A": 54.8,
+        "date": "2026-09-01T00:00:00"
+      },
+      {
+        "month": "2026-09",
+        "borough": "Queens",
+        "inspections": 442,
+        "avg_score": 20.1,
+        "pct_A": 54.1,
+        "date": "2026-09-01T00:00:00"
+      },
+      {
+        "month": "2026-09",
+        "borough": "Staten Island",
+        "inspections": 48,
+        "avg_score": 17.6,
+        "pct_A": 50.0,
+        "date": "2026-09-01T00:00:00"
+      },
+      {
+        "month": "2026-10",
+        "borough": "Bronx",
+        "inspections": 175,
+        "avg_score": 18.3,
+        "pct_A": 55.4,
+        "date": "2026-10-01T00:00:00"
+      },
+      {
+        "month": "2026-10",
+        "borough": "Brooklyn",
+        "inspections": 456,
+        "avg_score": 17.9,
+        "pct_A": 61.2,
+        "date": "2026-10-01T00:00:00"
+      },
+      {
+        "month": "2026-10",
+        "borough": "Manhattan",
+        "inspections": 671,
+        "avg_score": 19.2,
+        "pct_A": 54.4,
+        "date": "2026-10-01T00:00:00"
+      },
+      {
+        "month": "2026-10",
+        "borough": "Queens",
+        "inspections": 379,
+        "avg_score": 19.1,
+        "pct_A": 57.8,
+        "date": "2026-10-01T00:00:00"
+      },
+      {
+        "month": "2026-10",
+        "borough": "Staten Island",
+        "inspections": 60,
+        "avg_score": 17.8,
+        "pct_A": 50.0,
+        "date": "2026-10-01T00:00:00"
+      },
+      {
+        "month": "2026-11",
+        "borough": "Bronx",
+        "inspections": 120,
+        "avg_score": 16.9,
+        "pct_A": 62.5,
+        "date": "2026-11-01T00:00:00"
+      },
+      {
+        "month": "2026-11",
+        "borough": "Brooklyn",
+        "inspections": 349,
+        "avg_score": 18.4,
+        "pct_A": 60.2,
+        "date": "2026-11-01T00:00:00"
+      },
+      {
+        "month": "2026-11",
+        "borough": "Manhattan",
+        "inspections": 478,
+        "avg_score": 18.1,
+        "pct_A": 59.0,
+        "date": "2026-11-01T00:00:00"
+      },
+      {
+        "month": "2026-11",
+        "borough": "Queens",
+        "inspections": 338,
+        "avg_score": 20.9,
+        "pct_A": 51.2,
+        "date": "2026-11-01T00:00:00"
+      },
+      {
+        "month": "2026-11",
+        "borough": "Staten Island",
+        "inspections": 50,
+        "avg_score": 15.0,
+        "pct_A": 64.0,
+        "date": "2026-11-01T00:00:00"
+      }
+    ]
+  }
+}

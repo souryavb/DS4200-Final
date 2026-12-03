@@ -1,0 +1,2184 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    },
+    "axis": {
+      "domainColor": "#c2c2c2",
+      "gridColor": "#e7e7e7",
+      "labelColor": "#666666",
+      "tickColor": "#c2c2c2",
+      "titleColor": "#666666",
+      "titleFontSize": 12
+    },
+    "axisY": {
+      "grid": false,
+      "labelColor": "#191919"
+    },
+    "font": "system-ui, -apple-system, Segoe UI, sans-serif",
+    "legend": {
+      "labelColor": "#191919",
+      "titleColor": "#666666"
+    },
+    "title": {
+      "color": "#191919",
+      "fontSize": 16,
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 12
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 4,
+        "height": 18
+      },
+      "encoding": {
+        "color": {
+          "field": "critical",
+          "legend": {
+            "orient": "top",
+            "title": "Severity (click to highlight)"
+          },
+          "scale": {
+            "domain": [
+              "Critical",
+              "Not critical"
+            ],
+            "range": [
+              "#dc3c3d",
+              "#8f8f8f"
+            ]
+          },
+          "type": "nominal"
+        },
+        "opacity": {
+          "condition": {
+            "param": "sev",
+            "value": 1
+          },
+          "value": 0.2
+        },
+        "tooltip": [
+          {
+            "field": "short_label",
+            "title": "Violation",
+            "type": "nominal"
+          },
+          {
+            "field": "code",
+            "title": "Code",
+            "type": "nominal"
+          },
+          {
+            "field": "category",
+            "title": "Category",
+            "type": "nominal"
+          },
+          {
+            "field": "critical",
+            "title": "Severity",
+            "type": "nominal"
+          },
+          {
+            "field": "borough",
+            "title": "Borough",
+            "type": "nominal"
+          },
+          {
+            "field": "pct",
+            "format": ".1f",
+            "title": "% of inspections",
+            "type": "quantitative"
+          },
+          {
+            "field": "city_pct",
+            "format": ".1f",
+            "title": "Citywide %",
+            "type": "quantitative"
+          },
+          {
+            "field": "citations",
+            "format": ",",
+            "title": "Times cited",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "pct",
+          "scale": {
+            "domain": [
+              0,
+              60
+            ]
+          },
+          "title": "% of initial inspections citing this violation",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": false,
+            "labelFontSize": 12,
+            "labelLimit": 320,
+            "ticks": false
+          },
+          "field": "label",
+          "sort": {
+            "field": "pct",
+            "op": "max",
+            "order": "descending"
+          },
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "name": "view_127df7a0ae1f0cd6_0",
+      "transform": [
+        {
+          "filter": "datum.borough == boro"
+        },
+        {
+          "window": [
+            {
+              "op": "rank",
+              "field": "",
+              "as": "rank"
+            }
+          ],
+          "sort": [
+            {
+              "field": "pct",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rank <= 12"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "color": "#191919",
+        "dx": 6,
+        "fontSize": 11
+      },
+      "encoding": {
+        "opacity": {
+          "condition": {
+            "param": "sev",
+            "value": 1
+          },
+          "value": 0.3
+        },
+        "text": {
+          "field": "pct",
+          "format": ".0f",
+          "type": "quantitative"
+        },
+        "x": {
+          "field": "label_x",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": false,
+            "labelFontSize": 12,
+            "labelLimit": 320,
+            "ticks": false
+          },
+          "field": "label",
+          "sort": {
+            "field": "pct",
+            "op": "max",
+            "order": "descending"
+          },
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.borough == boro"
+        },
+        {
+          "window": [
+            {
+              "op": "rank",
+              "field": "",
+              "as": "rank"
+            }
+          ],
+          "sort": [
+            {
+              "field": "pct",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rank <= 12"
+        },
+        {
+          "calculate": "boro == 'All boroughs' ? datum.pct : max(datum.pct, datum.city_pct)",
+          "as": "label_x"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "tick",
+        "color": "#191919",
+        "size": 22,
+        "thickness": 2
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "short_label",
+            "title": "Violation",
+            "type": "nominal"
+          },
+          {
+            "field": "code",
+            "title": "Code",
+            "type": "nominal"
+          },
+          {
+            "field": "category",
+            "title": "Category",
+            "type": "nominal"
+          },
+          {
+            "field": "critical",
+            "title": "Severity",
+            "type": "nominal"
+          },
+          {
+            "field": "borough",
+            "title": "Borough",
+            "type": "nominal"
+          },
+          {
+            "field": "pct",
+            "format": ".1f",
+            "title": "% of inspections",
+            "type": "quantitative"
+          },
+          {
+            "field": "city_pct",
+            "format": ".1f",
+            "title": "Citywide %",
+            "type": "quantitative"
+          },
+          {
+            "field": "citations",
+            "format": ",",
+            "title": "Times cited",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "city_pct",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "domain": false,
+            "labelFontSize": 12,
+            "labelLimit": 320,
+            "ticks": false
+          },
+          "field": "label",
+          "sort": {
+            "field": "pct",
+            "op": "max",
+            "order": "descending"
+          },
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.borough == boro"
+        },
+        {
+          "window": [
+            {
+              "op": "rank",
+              "field": "",
+              "as": "rank"
+            }
+          ],
+          "sort": [
+            {
+              "field": "pct",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rank <= 12"
+        },
+        {
+          "filter": "boro != 'All boroughs'"
+        }
+      ]
+    }
+  ],
+  "data": {
+    "name": "data-3d238d04774d5b11fb796584cc957c37"
+  },
+  "height": 360,
+  "params": [
+    {
+      "name": "sev",
+      "select": {
+        "type": "point",
+        "fields": [
+          "critical"
+        ]
+      },
+      "bind": "legend",
+      "views": [
+        "view_127df7a0ae1f0cd6_0"
+      ]
+    },
+    {
+      "name": "boro",
+      "bind": {
+        "input": "select",
+        "options": [
+          "All boroughs",
+          "Manhattan",
+          "Brooklyn",
+          "Queens",
+          "Bronx",
+          "Staten Island"
+        ],
+        "name": "Borough: "
+      },
+      "value": "All boroughs"
+    }
+  ],
+  "title": {
+    "text": "What are the most common health violations?",
+    "anchor": "start",
+    "subtitle": [
+      "Top 12 violations by share of initial inspections, Jan 2024 \u2013 Nov 2026.",
+      "Pick a borough to re-rank; the black tick marks the citywide rate."
+    ]
+  },
+  "width": 520,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-3d238d04774d5b11fb796584cc957c37": [
+      {
+        "code": "02B",
+        "borough": "Bronx",
+        "citations": 1045,
+        "short_label": "Hot food held below 140\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 22.9,
+        "city_pct": 19.8,
+        "label": "Hot food held below 140\u00b0F (02B)"
+      },
+      {
+        "code": "02B",
+        "borough": "Brooklyn",
+        "citations": 2492,
+        "short_label": "Hot food held below 140\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 19.9,
+        "city_pct": 19.8,
+        "label": "Hot food held below 140\u00b0F (02B)"
+      },
+      {
+        "code": "02B",
+        "borough": "Manhattan",
+        "citations": 3181,
+        "short_label": "Hot food held below 140\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 17.7,
+        "city_pct": 19.8,
+        "label": "Hot food held below 140\u00b0F (02B)"
+      },
+      {
+        "code": "02B",
+        "borough": "Queens",
+        "citations": 2442,
+        "short_label": "Hot food held below 140\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 21.6,
+        "city_pct": 19.8,
+        "label": "Hot food held below 140\u00b0F (02B)"
+      },
+      {
+        "code": "02B",
+        "borough": "Staten Island",
+        "citations": 368,
+        "short_label": "Hot food held below 140\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 22.1,
+        "city_pct": 19.8,
+        "label": "Hot food held below 140\u00b0F (02B)"
+      },
+      {
+        "code": "02G",
+        "borough": "Bronx",
+        "citations": 1160,
+        "short_label": "Cold food held above 41\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 25.5,
+        "city_pct": 25.3,
+        "label": "Cold food held above 41\u00b0F (02G)"
+      },
+      {
+        "code": "02G",
+        "borough": "Brooklyn",
+        "citations": 3036,
+        "short_label": "Cold food held above 41\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 24.3,
+        "city_pct": 25.3,
+        "label": "Cold food held above 41\u00b0F (02G)"
+      },
+      {
+        "code": "02G",
+        "borough": "Manhattan",
+        "citations": 4632,
+        "short_label": "Cold food held above 41\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 25.8,
+        "city_pct": 25.3,
+        "label": "Cold food held above 41\u00b0F (02G)"
+      },
+      {
+        "code": "02G",
+        "borough": "Queens",
+        "citations": 2887,
+        "short_label": "Cold food held above 41\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 25.5,
+        "city_pct": 25.3,
+        "label": "Cold food held above 41\u00b0F (02G)"
+      },
+      {
+        "code": "02G",
+        "borough": "Staten Island",
+        "citations": 449,
+        "short_label": "Cold food held above 41\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 27.0,
+        "city_pct": 25.3,
+        "label": "Cold food held above 41\u00b0F (02G)"
+      },
+      {
+        "code": "02H",
+        "borough": "Bronx",
+        "citations": 165,
+        "short_label": "Cooked food not cooled properly",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 3.6,
+        "city_pct": 3.3,
+        "label": "Cooked food not cooled properly (02H)"
+      },
+      {
+        "code": "02H",
+        "borough": "Brooklyn",
+        "citations": 482,
+        "short_label": "Cooked food not cooled properly",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 3.9,
+        "city_pct": 3.3,
+        "label": "Cooked food not cooled properly (02H)"
+      },
+      {
+        "code": "02H",
+        "borough": "Manhattan",
+        "citations": 529,
+        "short_label": "Cooked food not cooled properly",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 2.9,
+        "city_pct": 3.3,
+        "label": "Cooked food not cooled properly (02H)"
+      },
+      {
+        "code": "02H",
+        "borough": "Queens",
+        "citations": 354,
+        "short_label": "Cooked food not cooled properly",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 3.1,
+        "city_pct": 3.3,
+        "label": "Cooked food not cooled properly (02H)"
+      },
+      {
+        "code": "02H",
+        "borough": "Staten Island",
+        "citations": 41,
+        "short_label": "Cooked food not cooled properly",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 2.5,
+        "city_pct": 3.3,
+        "label": "Cooked food not cooled properly (02H)"
+      },
+      {
+        "code": "04A",
+        "borough": "Bronx",
+        "citations": 523,
+        "short_label": "No certified food-safety manager",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 11.5,
+        "city_pct": 9.6,
+        "label": "No certified food-safety manager (04A)"
+      },
+      {
+        "code": "04A",
+        "borough": "Brooklyn",
+        "citations": 1248,
+        "short_label": "No certified food-safety manager",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 10.0,
+        "city_pct": 9.6,
+        "label": "No certified food-safety manager (04A)"
+      },
+      {
+        "code": "04A",
+        "borough": "Manhattan",
+        "citations": 1355,
+        "short_label": "No certified food-safety manager",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 7.5,
+        "city_pct": 9.6,
+        "label": "No certified food-safety manager (04A)"
+      },
+      {
+        "code": "04A",
+        "borough": "Queens",
+        "citations": 1273,
+        "short_label": "No certified food-safety manager",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 11.3,
+        "city_pct": 9.6,
+        "label": "No certified food-safety manager (04A)"
+      },
+      {
+        "code": "04A",
+        "borough": "Staten Island",
+        "citations": 206,
+        "short_label": "No certified food-safety manager",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 12.4,
+        "city_pct": 9.6,
+        "label": "No certified food-safety manager (04A)"
+      },
+      {
+        "code": "04H",
+        "borough": "Bronx",
+        "citations": 432,
+        "short_label": "Contaminated or adulterated food",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 9.5,
+        "city_pct": 8.1,
+        "label": "Contaminated or adulterated food (04H)"
+      },
+      {
+        "code": "04H",
+        "borough": "Brooklyn",
+        "citations": 879,
+        "short_label": "Contaminated or adulterated food",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 7.0,
+        "city_pct": 8.1,
+        "label": "Contaminated or adulterated food (04H)"
+      },
+      {
+        "code": "04H",
+        "borough": "Manhattan",
+        "citations": 1593,
+        "short_label": "Contaminated or adulterated food",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 8.9,
+        "city_pct": 8.1,
+        "label": "Contaminated or adulterated food (04H)"
+      },
+      {
+        "code": "04H",
+        "borough": "Queens",
+        "citations": 870,
+        "short_label": "Contaminated or adulterated food",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 7.7,
+        "city_pct": 8.1,
+        "label": "Contaminated or adulterated food (04H)"
+      },
+      {
+        "code": "04H",
+        "borough": "Staten Island",
+        "citations": 92,
+        "short_label": "Contaminated or adulterated food",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 5.5,
+        "city_pct": 8.1,
+        "label": "Contaminated or adulterated food (04H)"
+      },
+      {
+        "code": "04K",
+        "borough": "Bronx",
+        "citations": 217,
+        "short_label": "Evidence of rats",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 4.8,
+        "city_pct": 3.2,
+        "label": "Evidence of rats (04K)"
+      },
+      {
+        "code": "04K",
+        "borough": "Brooklyn",
+        "citations": 450,
+        "short_label": "Evidence of rats",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 3.6,
+        "city_pct": 3.2,
+        "label": "Evidence of rats (04K)"
+      },
+      {
+        "code": "04K",
+        "borough": "Manhattan",
+        "citations": 561,
+        "short_label": "Evidence of rats",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 3.1,
+        "city_pct": 3.2,
+        "label": "Evidence of rats (04K)"
+      },
+      {
+        "code": "04K",
+        "borough": "Queens",
+        "citations": 299,
+        "short_label": "Evidence of rats",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 2.6,
+        "city_pct": 3.2,
+        "label": "Evidence of rats (04K)"
+      },
+      {
+        "code": "04K",
+        "borough": "Staten Island",
+        "citations": 15,
+        "short_label": "Evidence of rats",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 0.9,
+        "city_pct": 3.2,
+        "label": "Evidence of rats (04K)"
+      },
+      {
+        "code": "04L",
+        "borough": "Bronx",
+        "citations": 795,
+        "short_label": "Evidence of mice",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 17.5,
+        "city_pct": 15.6,
+        "label": "Evidence of mice (04L)"
+      },
+      {
+        "code": "04L",
+        "borough": "Brooklyn",
+        "citations": 2104,
+        "short_label": "Evidence of mice",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 16.8,
+        "city_pct": 15.6,
+        "label": "Evidence of mice (04L)"
+      },
+      {
+        "code": "04L",
+        "borough": "Manhattan",
+        "citations": 2463,
+        "short_label": "Evidence of mice",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 13.7,
+        "city_pct": 15.6,
+        "label": "Evidence of mice (04L)"
+      },
+      {
+        "code": "04L",
+        "borough": "Queens",
+        "citations": 1829,
+        "short_label": "Evidence of mice",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 16.2,
+        "city_pct": 15.6,
+        "label": "Evidence of mice (04L)"
+      },
+      {
+        "code": "04L",
+        "borough": "Staten Island",
+        "citations": 311,
+        "short_label": "Evidence of mice",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 18.7,
+        "city_pct": 15.6,
+        "label": "Evidence of mice (04L)"
+      },
+      {
+        "code": "04M",
+        "borough": "Bronx",
+        "citations": 313,
+        "short_label": "Live roaches",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 6.9,
+        "city_pct": 5.5,
+        "label": "Live roaches (04M)"
+      },
+      {
+        "code": "04M",
+        "borough": "Brooklyn",
+        "citations": 647,
+        "short_label": "Live roaches",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 5.2,
+        "city_pct": 5.5,
+        "label": "Live roaches (04M)"
+      },
+      {
+        "code": "04M",
+        "borough": "Manhattan",
+        "citations": 854,
+        "short_label": "Live roaches",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 4.7,
+        "city_pct": 5.5,
+        "label": "Live roaches (04M)"
+      },
+      {
+        "code": "04M",
+        "borough": "Queens",
+        "citations": 793,
+        "short_label": "Live roaches",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 7.0,
+        "city_pct": 5.5,
+        "label": "Live roaches (04M)"
+      },
+      {
+        "code": "04M",
+        "borough": "Staten Island",
+        "citations": 49,
+        "short_label": "Live roaches",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 2.9,
+        "city_pct": 5.5,
+        "label": "Live roaches (04M)"
+      },
+      {
+        "code": "04N",
+        "borough": "Bronx",
+        "citations": 593,
+        "short_label": "Filth flies present",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 13.0,
+        "city_pct": 13.6,
+        "label": "Filth flies present (04N)"
+      },
+      {
+        "code": "04N",
+        "borough": "Brooklyn",
+        "citations": 1723,
+        "short_label": "Filth flies present",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 13.8,
+        "city_pct": 13.6,
+        "label": "Filth flies present (04N)"
+      },
+      {
+        "code": "04N",
+        "borough": "Manhattan",
+        "citations": 2539,
+        "short_label": "Filth flies present",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 14.1,
+        "city_pct": 13.6,
+        "label": "Filth flies present (04N)"
+      },
+      {
+        "code": "04N",
+        "borough": "Queens",
+        "citations": 1492,
+        "short_label": "Filth flies present",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 13.2,
+        "city_pct": 13.6,
+        "label": "Filth flies present (04N)"
+      },
+      {
+        "code": "04N",
+        "borough": "Staten Island",
+        "citations": 179,
+        "short_label": "Filth flies present",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 10.8,
+        "city_pct": 13.6,
+        "label": "Filth flies present (04N)"
+      },
+      {
+        "code": "05D",
+        "borough": "Bronx",
+        "citations": 235,
+        "short_label": "Hand-wash sink missing or blocked",
+        "category": "Facilities",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 5.2,
+        "city_pct": 7.8,
+        "label": "Hand-wash sink missing or blocked (05D)"
+      },
+      {
+        "code": "05D",
+        "borough": "Brooklyn",
+        "citations": 901,
+        "short_label": "Hand-wash sink missing or blocked",
+        "category": "Facilities",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 7.2,
+        "city_pct": 7.8,
+        "label": "Hand-wash sink missing or blocked (05D)"
+      },
+      {
+        "code": "05D",
+        "borough": "Manhattan",
+        "citations": 1225,
+        "short_label": "Hand-wash sink missing or blocked",
+        "category": "Facilities",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 6.8,
+        "city_pct": 7.8,
+        "label": "Hand-wash sink missing or blocked (05D)"
+      },
+      {
+        "code": "05D",
+        "borough": "Queens",
+        "citations": 1278,
+        "short_label": "Hand-wash sink missing or blocked",
+        "category": "Facilities",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 11.3,
+        "city_pct": 7.8,
+        "label": "Hand-wash sink missing or blocked (05D)"
+      },
+      {
+        "code": "05D",
+        "borough": "Staten Island",
+        "citations": 109,
+        "short_label": "Hand-wash sink missing or blocked",
+        "category": "Facilities",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 6.6,
+        "city_pct": 7.8,
+        "label": "Hand-wash sink missing or blocked (05D)"
+      },
+      {
+        "code": "06A",
+        "borough": "Bronx",
+        "citations": 354,
+        "short_label": "Poor staff hygiene",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 7.8,
+        "city_pct": 6.5,
+        "label": "Poor staff hygiene (06A)"
+      },
+      {
+        "code": "06A",
+        "borough": "Brooklyn",
+        "citations": 828,
+        "short_label": "Poor staff hygiene",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 6.6,
+        "city_pct": 6.5,
+        "label": "Poor staff hygiene (06A)"
+      },
+      {
+        "code": "06A",
+        "borough": "Manhattan",
+        "citations": 1105,
+        "short_label": "Poor staff hygiene",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 6.1,
+        "city_pct": 6.5,
+        "label": "Poor staff hygiene (06A)"
+      },
+      {
+        "code": "06A",
+        "borough": "Queens",
+        "citations": 665,
+        "short_label": "Poor staff hygiene",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 5.9,
+        "city_pct": 6.5,
+        "label": "Poor staff hygiene (06A)"
+      },
+      {
+        "code": "06A",
+        "borough": "Staten Island",
+        "citations": 161,
+        "short_label": "Poor staff hygiene",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 9.7,
+        "city_pct": 6.5,
+        "label": "Poor staff hygiene (06A)"
+      },
+      {
+        "code": "06C",
+        "borough": "Bronx",
+        "citations": 827,
+        "short_label": "Food not protected from contamination",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 18.2,
+        "city_pct": 25.3,
+        "label": "Food not protected from contamination (06C)"
+      },
+      {
+        "code": "06C",
+        "borough": "Brooklyn",
+        "citations": 2998,
+        "short_label": "Food not protected from contamination",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 24.0,
+        "city_pct": 25.3,
+        "label": "Food not protected from contamination (06C)"
+      },
+      {
+        "code": "06C",
+        "borough": "Manhattan",
+        "citations": 4460,
+        "short_label": "Food not protected from contamination",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 24.8,
+        "city_pct": 25.3,
+        "label": "Food not protected from contamination (06C)"
+      },
+      {
+        "code": "06C",
+        "borough": "Queens",
+        "citations": 3518,
+        "short_label": "Food not protected from contamination",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 31.1,
+        "city_pct": 25.3,
+        "label": "Food not protected from contamination (06C)"
+      },
+      {
+        "code": "06C",
+        "borough": "Staten Island",
+        "citations": 331,
+        "short_label": "Food not protected from contamination",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 19.9,
+        "city_pct": 25.3,
+        "label": "Food not protected from contamination (06C)"
+      },
+      {
+        "code": "06D",
+        "borough": "Bronx",
+        "citations": 893,
+        "short_label": "Food-contact surface not sanitized",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 19.6,
+        "city_pct": 24.8,
+        "label": "Food-contact surface not sanitized (06D)"
+      },
+      {
+        "code": "06D",
+        "borough": "Brooklyn",
+        "citations": 3002,
+        "short_label": "Food-contact surface not sanitized",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 24.0,
+        "city_pct": 24.8,
+        "label": "Food-contact surface not sanitized (06D)"
+      },
+      {
+        "code": "06D",
+        "borough": "Manhattan",
+        "citations": 4799,
+        "short_label": "Food-contact surface not sanitized",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 26.7,
+        "city_pct": 24.8,
+        "label": "Food-contact surface not sanitized (06D)"
+      },
+      {
+        "code": "06D",
+        "borough": "Queens",
+        "citations": 2711,
+        "short_label": "Food-contact surface not sanitized",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 24.0,
+        "city_pct": 24.8,
+        "label": "Food-contact surface not sanitized (06D)"
+      },
+      {
+        "code": "06D",
+        "borough": "Staten Island",
+        "citations": 489,
+        "short_label": "Food-contact surface not sanitized",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 29.4,
+        "city_pct": 24.8,
+        "label": "Food-contact surface not sanitized (06D)"
+      },
+      {
+        "code": "06E",
+        "borough": "Bronx",
+        "citations": 300,
+        "short_label": "Clean utensils misused or stored badly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 6.6,
+        "city_pct": 7.0,
+        "label": "Clean utensils misused or stored badly (06E)"
+      },
+      {
+        "code": "06E",
+        "borough": "Brooklyn",
+        "citations": 782,
+        "short_label": "Clean utensils misused or stored badly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 6.3,
+        "city_pct": 7.0,
+        "label": "Clean utensils misused or stored badly (06E)"
+      },
+      {
+        "code": "06E",
+        "borough": "Manhattan",
+        "citations": 1290,
+        "short_label": "Clean utensils misused or stored badly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 7.2,
+        "city_pct": 7.0,
+        "label": "Clean utensils misused or stored badly (06E)"
+      },
+      {
+        "code": "06E",
+        "borough": "Queens",
+        "citations": 882,
+        "short_label": "Clean utensils misused or stored badly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 7.8,
+        "city_pct": 7.0,
+        "label": "Clean utensils misused or stored badly (06E)"
+      },
+      {
+        "code": "06E",
+        "borough": "Staten Island",
+        "citations": 119,
+        "short_label": "Clean utensils misused or stored badly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 7.2,
+        "city_pct": 7.0,
+        "label": "Clean utensils misused or stored badly (06E)"
+      },
+      {
+        "code": "06F",
+        "borough": "Bronx",
+        "citations": 324,
+        "short_label": "Wiping cloths stored improperly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 4554,
+        "pct": 7.1,
+        "city_pct": 7.5,
+        "label": "Wiping cloths stored improperly (06F)"
+      },
+      {
+        "code": "06F",
+        "borough": "Brooklyn",
+        "citations": 816,
+        "short_label": "Wiping cloths stored improperly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 12506,
+        "pct": 6.5,
+        "city_pct": 7.5,
+        "label": "Wiping cloths stored improperly (06F)"
+      },
+      {
+        "code": "06F",
+        "borough": "Manhattan",
+        "citations": 1190,
+        "short_label": "Wiping cloths stored improperly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 17979,
+        "pct": 6.6,
+        "city_pct": 7.5,
+        "label": "Wiping cloths stored improperly (06F)"
+      },
+      {
+        "code": "06F",
+        "borough": "Queens",
+        "citations": 1092,
+        "short_label": "Wiping cloths stored improperly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 11303,
+        "pct": 9.7,
+        "city_pct": 7.5,
+        "label": "Wiping cloths stored improperly (06F)"
+      },
+      {
+        "code": "06F",
+        "borough": "Staten Island",
+        "citations": 169,
+        "short_label": "Wiping cloths stored improperly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 1662,
+        "pct": 10.2,
+        "city_pct": 7.5,
+        "label": "Wiping cloths stored improperly (06F)"
+      },
+      {
+        "code": "08A",
+        "borough": "Bronx",
+        "citations": 1469,
+        "short_label": "Conditions that attract pests",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 32.3,
+        "city_pct": 29.5,
+        "label": "Conditions that attract pests (08A)"
+      },
+      {
+        "code": "08A",
+        "borough": "Brooklyn",
+        "citations": 3733,
+        "short_label": "Conditions that attract pests",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 29.8,
+        "city_pct": 29.5,
+        "label": "Conditions that attract pests (08A)"
+      },
+      {
+        "code": "08A",
+        "borough": "Manhattan",
+        "citations": 5015,
+        "short_label": "Conditions that attract pests",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 27.9,
+        "city_pct": 29.5,
+        "label": "Conditions that attract pests (08A)"
+      },
+      {
+        "code": "08A",
+        "borough": "Queens",
+        "citations": 3481,
+        "short_label": "Conditions that attract pests",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 30.8,
+        "city_pct": 29.5,
+        "label": "Conditions that attract pests (08A)"
+      },
+      {
+        "code": "08A",
+        "borough": "Staten Island",
+        "citations": 464,
+        "short_label": "Conditions that attract pests",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 27.9,
+        "city_pct": 29.5,
+        "label": "Conditions that attract pests (08A)"
+      },
+      {
+        "code": "08C",
+        "borough": "Bronx",
+        "citations": 301,
+        "short_label": "Pesticide misused or stored badly",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 6.6,
+        "city_pct": 6.4,
+        "label": "Pesticide misused or stored badly (08C)"
+      },
+      {
+        "code": "08C",
+        "borough": "Brooklyn",
+        "citations": 846,
+        "short_label": "Pesticide misused or stored badly",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 6.8,
+        "city_pct": 6.4,
+        "label": "Pesticide misused or stored badly (08C)"
+      },
+      {
+        "code": "08C",
+        "borough": "Manhattan",
+        "citations": 1009,
+        "short_label": "Pesticide misused or stored badly",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 5.6,
+        "city_pct": 6.4,
+        "label": "Pesticide misused or stored badly (08C)"
+      },
+      {
+        "code": "08C",
+        "borough": "Queens",
+        "citations": 838,
+        "short_label": "Pesticide misused or stored badly",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 7.4,
+        "city_pct": 6.4,
+        "label": "Pesticide misused or stored badly (08C)"
+      },
+      {
+        "code": "08C",
+        "borough": "Staten Island",
+        "citations": 70,
+        "short_label": "Pesticide misused or stored badly",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 4.2,
+        "city_pct": 6.4,
+        "label": "Pesticide misused or stored badly (08C)"
+      },
+      {
+        "code": "09B",
+        "borough": "Bronx",
+        "citations": 124,
+        "short_label": "Improper thawing",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 2.7,
+        "city_pct": 3.6,
+        "label": "Improper thawing (09B)"
+      },
+      {
+        "code": "09B",
+        "borough": "Brooklyn",
+        "citations": 517,
+        "short_label": "Improper thawing",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 4.1,
+        "city_pct": 3.6,
+        "label": "Improper thawing (09B)"
+      },
+      {
+        "code": "09B",
+        "borough": "Manhattan",
+        "citations": 484,
+        "short_label": "Improper thawing",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 2.7,
+        "city_pct": 3.6,
+        "label": "Improper thawing (09B)"
+      },
+      {
+        "code": "09B",
+        "borough": "Queens",
+        "citations": 539,
+        "short_label": "Improper thawing",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 4.8,
+        "city_pct": 3.6,
+        "label": "Improper thawing (09B)"
+      },
+      {
+        "code": "09B",
+        "borough": "Staten Island",
+        "citations": 59,
+        "short_label": "Improper thawing",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 3.5,
+        "city_pct": 3.6,
+        "label": "Improper thawing (09B)"
+      },
+      {
+        "code": "09C",
+        "borough": "Bronx",
+        "citations": 211,
+        "short_label": "Food-contact surface poorly maintained",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 4.6,
+        "city_pct": 5.6,
+        "label": "Food-contact surface poorly maintained (09C)"
+      },
+      {
+        "code": "09C",
+        "borough": "Brooklyn",
+        "citations": 656,
+        "short_label": "Food-contact surface poorly maintained",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 5.2,
+        "city_pct": 5.6,
+        "label": "Food-contact surface poorly maintained (09C)"
+      },
+      {
+        "code": "09C",
+        "borough": "Manhattan",
+        "citations": 1039,
+        "short_label": "Food-contact surface poorly maintained",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 5.8,
+        "city_pct": 5.6,
+        "label": "Food-contact surface poorly maintained (09C)"
+      },
+      {
+        "code": "09C",
+        "borough": "Queens",
+        "citations": 716,
+        "short_label": "Food-contact surface poorly maintained",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 6.3,
+        "city_pct": 5.6,
+        "label": "Food-contact surface poorly maintained (09C)"
+      },
+      {
+        "code": "09C",
+        "borough": "Staten Island",
+        "citations": 62,
+        "short_label": "Food-contact surface poorly maintained",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 3.7,
+        "city_pct": 5.6,
+        "label": "Food-contact surface poorly maintained (09C)"
+      },
+      {
+        "code": "09E",
+        "borough": "Bronx",
+        "citations": 126,
+        "short_label": "No hand-washing sign",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 2.8,
+        "city_pct": 3.3,
+        "label": "No hand-washing sign (09E)"
+      },
+      {
+        "code": "09E",
+        "borough": "Brooklyn",
+        "citations": 334,
+        "short_label": "No hand-washing sign",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 2.7,
+        "city_pct": 3.3,
+        "label": "No hand-washing sign (09E)"
+      },
+      {
+        "code": "09E",
+        "borough": "Manhattan",
+        "citations": 679,
+        "short_label": "No hand-washing sign",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 3.8,
+        "city_pct": 3.3,
+        "label": "No hand-washing sign (09E)"
+      },
+      {
+        "code": "09E",
+        "borough": "Queens",
+        "citations": 423,
+        "short_label": "No hand-washing sign",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 3.7,
+        "city_pct": 3.3,
+        "label": "No hand-washing sign (09E)"
+      },
+      {
+        "code": "09E",
+        "borough": "Staten Island",
+        "citations": 33,
+        "short_label": "No hand-washing sign",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 2.0,
+        "city_pct": 3.3,
+        "label": "No hand-washing sign (09E)"
+      },
+      {
+        "code": "10B",
+        "borough": "Bronx",
+        "citations": 1283,
+        "short_label": "Plumbing or drainage problems",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 28.2,
+        "city_pct": 24.4,
+        "label": "Plumbing or drainage problems (10B)"
+      },
+      {
+        "code": "10B",
+        "borough": "Brooklyn",
+        "citations": 2890,
+        "short_label": "Plumbing or drainage problems",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 23.1,
+        "city_pct": 24.4,
+        "label": "Plumbing or drainage problems (10B)"
+      },
+      {
+        "code": "10B",
+        "borough": "Manhattan",
+        "citations": 4564,
+        "short_label": "Plumbing or drainage problems",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 25.4,
+        "city_pct": 24.4,
+        "label": "Plumbing or drainage problems (10B)"
+      },
+      {
+        "code": "10B",
+        "borough": "Queens",
+        "citations": 2678,
+        "short_label": "Plumbing or drainage problems",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 23.7,
+        "city_pct": 24.4,
+        "label": "Plumbing or drainage problems (10B)"
+      },
+      {
+        "code": "10B",
+        "borough": "Staten Island",
+        "citations": 282,
+        "short_label": "Plumbing or drainage problems",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 17.0,
+        "city_pct": 24.4,
+        "label": "Plumbing or drainage problems (10B)"
+      },
+      {
+        "code": "10E",
+        "borough": "Bronx",
+        "citations": 105,
+        "short_label": "No accurate thermometer",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 2.3,
+        "city_pct": 3.1,
+        "label": "No accurate thermometer (10E)"
+      },
+      {
+        "code": "10E",
+        "borough": "Brooklyn",
+        "citations": 354,
+        "short_label": "No accurate thermometer",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 2.8,
+        "city_pct": 3.1,
+        "label": "No accurate thermometer (10E)"
+      },
+      {
+        "code": "10E",
+        "borough": "Manhattan",
+        "citations": 513,
+        "short_label": "No accurate thermometer",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 2.9,
+        "city_pct": 3.1,
+        "label": "No accurate thermometer (10E)"
+      },
+      {
+        "code": "10E",
+        "borough": "Queens",
+        "citations": 430,
+        "short_label": "No accurate thermometer",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 3.8,
+        "city_pct": 3.1,
+        "label": "No accurate thermometer (10E)"
+      },
+      {
+        "code": "10E",
+        "borough": "Staten Island",
+        "citations": 71,
+        "short_label": "No accurate thermometer",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 4.3,
+        "city_pct": 3.1,
+        "label": "No accurate thermometer (10E)"
+      },
+      {
+        "code": "10F",
+        "borough": "Bronx",
+        "citations": 2596,
+        "short_label": "Non-food surfaces dirty or poorly built",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 57.0,
+        "city_pct": 52.0,
+        "label": "Non-food surfaces dirty or poorly built (10F)"
+      },
+      {
+        "code": "10F",
+        "borough": "Brooklyn",
+        "citations": 6016,
+        "short_label": "Non-food surfaces dirty or poorly built",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 48.1,
+        "city_pct": 52.0,
+        "label": "Non-food surfaces dirty or poorly built (10F)"
+      },
+      {
+        "code": "10F",
+        "borough": "Manhattan",
+        "citations": 9622,
+        "short_label": "Non-food surfaces dirty or poorly built",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 53.5,
+        "city_pct": 52.0,
+        "label": "Non-food surfaces dirty or poorly built (10F)"
+      },
+      {
+        "code": "10F",
+        "borough": "Queens",
+        "citations": 6036,
+        "short_label": "Non-food surfaces dirty or poorly built",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 53.4,
+        "city_pct": 52.0,
+        "label": "Non-food surfaces dirty or poorly built (10F)"
+      },
+      {
+        "code": "10F",
+        "borough": "Staten Island",
+        "citations": 697,
+        "short_label": "Non-food surfaces dirty or poorly built",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 41.9,
+        "city_pct": 52.0,
+        "label": "Non-food surfaces dirty or poorly built (10F)"
+      },
+      {
+        "code": "10G",
+        "borough": "Bronx",
+        "citations": 422,
+        "short_label": "Dishwashing / sanitizing deficient",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 9.3,
+        "city_pct": 10.3,
+        "label": "Dishwashing / sanitizing deficient (10G)"
+      },
+      {
+        "code": "10G",
+        "borough": "Brooklyn",
+        "citations": 1379,
+        "short_label": "Dishwashing / sanitizing deficient",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 11.0,
+        "city_pct": 10.3,
+        "label": "Dishwashing / sanitizing deficient (10G)"
+      },
+      {
+        "code": "10G",
+        "borough": "Manhattan",
+        "citations": 1924,
+        "short_label": "Dishwashing / sanitizing deficient",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 10.7,
+        "city_pct": 10.3,
+        "label": "Dishwashing / sanitizing deficient (10G)"
+      },
+      {
+        "code": "10G",
+        "borough": "Queens",
+        "citations": 1037,
+        "short_label": "Dishwashing / sanitizing deficient",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 9.2,
+        "city_pct": 10.3,
+        "label": "Dishwashing / sanitizing deficient (10G)"
+      },
+      {
+        "code": "10G",
+        "borough": "Staten Island",
+        "citations": 187,
+        "short_label": "Dishwashing / sanitizing deficient",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 11.3,
+        "city_pct": 10.3,
+        "label": "Dishwashing / sanitizing deficient (10G)"
+      },
+      {
+        "code": "10H",
+        "borough": "Bronx",
+        "citations": 124,
+        "short_label": "Single-use items not protected",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 4554,
+        "pct": 2.7,
+        "city_pct": 5.0,
+        "label": "Single-use items not protected (10H)"
+      },
+      {
+        "code": "10H",
+        "borough": "Brooklyn",
+        "citations": 652,
+        "short_label": "Single-use items not protected",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 12506,
+        "pct": 5.2,
+        "city_pct": 5.0,
+        "label": "Single-use items not protected (10H)"
+      },
+      {
+        "code": "10H",
+        "borough": "Manhattan",
+        "citations": 930,
+        "short_label": "Single-use items not protected",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 17979,
+        "pct": 5.2,
+        "city_pct": 5.0,
+        "label": "Single-use items not protected (10H)"
+      },
+      {
+        "code": "10H",
+        "borough": "Queens",
+        "citations": 623,
+        "short_label": "Single-use items not protected",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 11303,
+        "pct": 5.5,
+        "city_pct": 5.0,
+        "label": "Single-use items not protected (10H)"
+      },
+      {
+        "code": "10H",
+        "borough": "Staten Island",
+        "citations": 79,
+        "short_label": "Single-use items not protected",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 1662,
+        "pct": 4.8,
+        "city_pct": 5.0,
+        "label": "Single-use items not protected (10H)"
+      },
+      {
+        "code": "02B",
+        "borough": "All boroughs",
+        "citations": 9528,
+        "short_label": "Hot food held below 140\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 19.8,
+        "city_pct": 19.8,
+        "label": "Hot food held below 140\u00b0F (02B)"
+      },
+      {
+        "code": "02G",
+        "borough": "All boroughs",
+        "citations": 12164,
+        "short_label": "Cold food held above 41\u00b0F",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 25.3,
+        "city_pct": 25.3,
+        "label": "Cold food held above 41\u00b0F (02G)"
+      },
+      {
+        "code": "02H",
+        "borough": "All boroughs",
+        "citations": 1571,
+        "short_label": "Cooked food not cooled properly",
+        "category": "Temperature",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 3.3,
+        "city_pct": 3.3,
+        "label": "Cooked food not cooled properly (02H)"
+      },
+      {
+        "code": "04A",
+        "borough": "All boroughs",
+        "citations": 4605,
+        "short_label": "No certified food-safety manager",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 9.6,
+        "city_pct": 9.6,
+        "label": "No certified food-safety manager (04A)"
+      },
+      {
+        "code": "04H",
+        "borough": "All boroughs",
+        "citations": 3866,
+        "short_label": "Contaminated or adulterated food",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 8.1,
+        "city_pct": 8.1,
+        "label": "Contaminated or adulterated food (04H)"
+      },
+      {
+        "code": "04K",
+        "borough": "All boroughs",
+        "citations": 1542,
+        "short_label": "Evidence of rats",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 3.2,
+        "city_pct": 3.2,
+        "label": "Evidence of rats (04K)"
+      },
+      {
+        "code": "04L",
+        "borough": "All boroughs",
+        "citations": 7502,
+        "short_label": "Evidence of mice",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 15.6,
+        "city_pct": 15.6,
+        "label": "Evidence of mice (04L)"
+      },
+      {
+        "code": "04M",
+        "borough": "All boroughs",
+        "citations": 2656,
+        "short_label": "Live roaches",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 5.5,
+        "city_pct": 5.5,
+        "label": "Live roaches (04M)"
+      },
+      {
+        "code": "04N",
+        "borough": "All boroughs",
+        "citations": 6526,
+        "short_label": "Filth flies present",
+        "category": "Pests",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 13.6,
+        "city_pct": 13.6,
+        "label": "Filth flies present (04N)"
+      },
+      {
+        "code": "05D",
+        "borough": "All boroughs",
+        "citations": 3748,
+        "short_label": "Hand-wash sink missing or blocked",
+        "category": "Facilities",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 7.8,
+        "city_pct": 7.8,
+        "label": "Hand-wash sink missing or blocked (05D)"
+      },
+      {
+        "code": "06A",
+        "borough": "All boroughs",
+        "citations": 3113,
+        "short_label": "Poor staff hygiene",
+        "category": "Staff",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 6.5,
+        "city_pct": 6.5,
+        "label": "Poor staff hygiene (06A)"
+      },
+      {
+        "code": "06C",
+        "borough": "All boroughs",
+        "citations": 12134,
+        "short_label": "Food not protected from contamination",
+        "category": "Food handling",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 25.3,
+        "city_pct": 25.3,
+        "label": "Food not protected from contamination (06C)"
+      },
+      {
+        "code": "06D",
+        "borough": "All boroughs",
+        "citations": 11894,
+        "short_label": "Food-contact surface not sanitized",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 24.8,
+        "city_pct": 24.8,
+        "label": "Food-contact surface not sanitized (06D)"
+      },
+      {
+        "code": "06E",
+        "borough": "All boroughs",
+        "citations": 3373,
+        "short_label": "Clean utensils misused or stored badly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 7.0,
+        "city_pct": 7.0,
+        "label": "Clean utensils misused or stored badly (06E)"
+      },
+      {
+        "code": "06F",
+        "borough": "All boroughs",
+        "citations": 3591,
+        "short_label": "Wiping cloths stored improperly",
+        "category": "Cleanliness",
+        "critical": "Critical",
+        "inspections": 48004,
+        "pct": 7.5,
+        "city_pct": 7.5,
+        "label": "Wiping cloths stored improperly (06F)"
+      },
+      {
+        "code": "08A",
+        "borough": "All boroughs",
+        "citations": 14162,
+        "short_label": "Conditions that attract pests",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 29.5,
+        "city_pct": 29.5,
+        "label": "Conditions that attract pests (08A)"
+      },
+      {
+        "code": "08C",
+        "borough": "All boroughs",
+        "citations": 3064,
+        "short_label": "Pesticide misused or stored badly",
+        "category": "Pests",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 6.4,
+        "city_pct": 6.4,
+        "label": "Pesticide misused or stored badly (08C)"
+      },
+      {
+        "code": "09B",
+        "borough": "All boroughs",
+        "citations": 1723,
+        "short_label": "Improper thawing",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 3.6,
+        "city_pct": 3.6,
+        "label": "Improper thawing (09B)"
+      },
+      {
+        "code": "09C",
+        "borough": "All boroughs",
+        "citations": 2684,
+        "short_label": "Food-contact surface poorly maintained",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 5.6,
+        "city_pct": 5.6,
+        "label": "Food-contact surface poorly maintained (09C)"
+      },
+      {
+        "code": "09E",
+        "borough": "All boroughs",
+        "citations": 1595,
+        "short_label": "No hand-washing sign",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 3.3,
+        "city_pct": 3.3,
+        "label": "No hand-washing sign (09E)"
+      },
+      {
+        "code": "10B",
+        "borough": "All boroughs",
+        "citations": 11697,
+        "short_label": "Plumbing or drainage problems",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 24.4,
+        "city_pct": 24.4,
+        "label": "Plumbing or drainage problems (10B)"
+      },
+      {
+        "code": "10E",
+        "borough": "All boroughs",
+        "citations": 1473,
+        "short_label": "No accurate thermometer",
+        "category": "Facilities",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 3.1,
+        "city_pct": 3.1,
+        "label": "No accurate thermometer (10E)"
+      },
+      {
+        "code": "10F",
+        "borough": "All boroughs",
+        "citations": 24967,
+        "short_label": "Non-food surfaces dirty or poorly built",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 52.0,
+        "city_pct": 52.0,
+        "label": "Non-food surfaces dirty or poorly built (10F)"
+      },
+      {
+        "code": "10G",
+        "borough": "All boroughs",
+        "citations": 4949,
+        "short_label": "Dishwashing / sanitizing deficient",
+        "category": "Cleanliness",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 10.3,
+        "city_pct": 10.3,
+        "label": "Dishwashing / sanitizing deficient (10G)"
+      },
+      {
+        "code": "10H",
+        "borough": "All boroughs",
+        "citations": 2408,
+        "short_label": "Single-use items not protected",
+        "category": "Food handling",
+        "critical": "Not critical",
+        "inspections": 48004,
+        "pct": 5.0,
+        "city_pct": 5.0,
+        "label": "Single-use items not protected (10H)"
+      }
+    ]
+  }
+}

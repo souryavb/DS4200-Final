@@ -1,0 +1,16 @@
+cuisine,inspections,crit_pct,vs_city,label
+American,7842,52.8,At or below citywide average,"American (n = 7,842)"
+Bakery Products/Desserts,1977,55.2,Above citywide average,"Bakery Products/Desserts (n = 1,977)"
+Caribbean,1406,54.9,Above citywide average,"Caribbean (n = 1,406)"
+Chicken,1388,51.4,At or below citywide average,"Chicken (n = 1,388)"
+Chinese,3826,58.2,Above citywide average,"Chinese (n = 3,826)"
+Coffee/Tea,4317,52.6,At or below citywide average,"Coffee/Tea (n = 4,317)"
+Donuts,1364,47.3,At or below citywide average,"Donuts (n = 1,364)"
+Hamburgers,1099,41.8,At or below citywide average,"Hamburgers (n = 1,099)"
+Italian,1539,56.6,Above citywide average,"Italian (n = 1,539)"
+Japanese,1624,57.4,Above citywide average,"Japanese (n = 1,624)"
+"Juice, Smoothies, Fruit Salads",979,54.6,Above citywide average,"Juice, Smoothies, Fruit Salads (n = 979)"
+Latin American,2076,58.1,Above citywide average,"Latin American (n = 2,076)"
+Mexican,1849,54.6,Above citywide average,"Mexican (n = 1,849)"
+Pizza,2884,53.6,At or below citywide average,"Pizza (n = 2,884)"
+Sandwiches,951,51.2,At or below citywide average,Sandwiches (n = 951)

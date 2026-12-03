@@ -1,0 +1,233 @@
+<!--
+  Visualization 4 - Where do restaurants do best and worst? (D3 interactive map)
+  DS4200 Group 22 - NYC Restaurant Health Inspections
+
+  Files it needs (keep the same folder structure on the website):
+    data/zip_summary.csv      one row per ZIP code (initial inspections, Jan 2024 - Nov 2026)
+    data/nyc_zip.geojson      ZIP code boundaries (simplified)
+    data/nyc_boroughs.geojson borough outlines
+
+  Interactions:
+    1. Metric toggle  - switch between "% scoring an A" and "average score"
+    2. Borough filter - zooms the map to one borough and fades the rest
+    3. Zoom & pan     - scroll / pinch to zoom, drag to pan, "Reset view" button
+    4. Hover tooltip  - ZIP, neighborhood, restaurants, scores, most common cuisine
+
+  To put it on the website: copy the style block, the div with id="viz4" and both
+  script tags into index.html (D3 only needs to be loaded once on the page).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viz 4 - NYC inspection map</title>
+<style>
+#viz4 { --ink:#191919; --ink2:#666666; --line:#e7e7e7; --surface:#ffffff;
+        font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+        max-width: 760px; position: relative; background: var(--surface); }
+#viz4 h3 { font-size: 16px; margin: 0 0 2px; }
+#viz4 .sub { color: var(--ink2); margin: 0 0 10px; font-size: 12.5px; }
+#viz4 .controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 8px; }
+#viz4 .seg { display: inline-flex; border: 1px solid #c2c2c2; border-radius: 8px; overflow: hidden; }
+#viz4 .seg button { border: 0; background: transparent; padding: 7px 12px; font: inherit; cursor: pointer; color: var(--ink2); }
+#viz4 .seg button[aria-pressed="true"] { background: #191919; color: #fff; }
+#viz4 select, #viz4 .reset { font: inherit; padding: 6px 10px; border: 1px solid #c2c2c2; border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+#viz4 button:focus-visible, #viz4 select:focus-visible { outline: 2px solid #257de0; outline-offset: 2px; }
+#viz4 .map { width: 100%; aspect-ratio: 760 / 640; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; touch-action: none; }
+#viz4 svg { width: 100%; height: 100%; display: block; cursor: grab; }
+#viz4 .zip { stroke: #ffffff; stroke-width: 0.6; vector-effect: non-scaling-stroke; transition: opacity .25s; }
+#viz4 .zip.hover { stroke: #191919; stroke-width: 2; }
+#viz4 .boro { fill: none; stroke: #474747; stroke-width: 1.2; vector-effect: non-scaling-stroke; pointer-events: none; }
+#viz4 .blabel { font-weight: 600; fill: #191919; paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; text-anchor: middle; }
+#viz4 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--ink2); }
+#viz4 .ramp { width: 330px; height: 10px; border-radius: 3px; }
+#viz4 .ramp-labels { display: flex; justify-content: space-between; width: 330px; white-space: nowrap; }
+#viz4 .swatch { width: 14px; height: 10px; display: inline-block; vertical-align: -1px; margin-right: 4px; border: 1px solid #c2c2c2; }
+#viz4 .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid rgba(11,11,11,.12);
+             box-shadow: 0 4px 14px rgba(0,0,0,.12); border-radius: 8px; padding: 8px 10px; font-size: 12.5px;
+             min-width: 190px; opacity: 0; transition: opacity .12s; z-index: 5; }
+#viz4 .tip b { font-size: 13.5px; }
+#viz4 .tip table { border-collapse: collapse; margin-top: 4px; width: 100%; }
+#viz4 .tip td { padding: 1px 0; }
+#viz4 .tip td:last-child { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+#viz4 .tip .muted { color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<div id="viz4">
+  <h3>Where do restaurants do best and worst on inspections?</h3>
+  <p class="sub">Each ZIP code is colored by how its restaurants did on initial inspections (Jan 2024 – Nov 2026) compared with the citywide average.
+     <b>Blue = better than average, red = worse.</b> Hover a ZIP for details; scroll to zoom, drag to pan.</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Metric">
+      <button type="button" data-metric="pct_A" aria-pressed="true">% scoring an A</button>
+      <button type="button" data-metric="avg_score" aria-pressed="false">Average score</button>
+    </div>
+    <label>Borough
+      <select id="viz4-boro">
+        <option value="All">All boroughs</option>
+        <option>Manhattan</option><option>Brooklyn</option><option>Queens</option>
+        <option>Bronx</option><option>Staten Island</option>
+      </select>
+    </label>
+    <button type="button" class="reset" id="viz4-reset">Reset view</button>
+  </div>
+  <div class="map"><svg id="viz4-svg" viewBox="0 0 760 640" role="img" aria-label="Map of NYC ZIP codes colored by restaurant inspection results"></svg></div>
+  <div class="legend">
+    <div>
+      <div class="ramp" id="viz4-ramp"></div>
+      <div class="ramp-labels"><span id="viz4-lo"></span><span id="viz4-mid"></span><span id="viz4-hi"></span></div>
+    </div>
+    <span><svg class="swatch" viewBox="0 0 14 10" style="border:1px solid #c2c2c2"><rect width="14" height="10" fill="url(#viz4-hatch)"/></svg>Fewer than 30 inspections (not rated)</span>
+  </div>
+  <div class="tip" id="viz4-tip"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+  const DATA_DIR = "data/";          // change if the website keeps data elsewhere
+  const MIN_INSPECTIONS = 30;        // ZIPs with fewer inspections are shown as "not rated"
+  const W = 760, H = 640;
+
+  // The citywide average (computed from the data below) is the neutral midpoint of the color scale
+  const METRICS = {
+    pct_A:     { label: "% scoring an A", spread: 20, higherIsBetter: true,  fmt: v => v.toFixed(0) + "%" },
+    avg_score: { label: "Average score",  spread: 6,  higherIsBetter: false, fmt: v => v.toFixed(1) }
+  };
+  // diverging ramp: red (worse) -> neutral gray -> blue (better)
+  const ramp = d3.interpolateRgbBasis(["#b3261e", "#ec8a85", "#efefef", "#84b9f3", "#1757ac"]);
+
+  let metric = "pct_A";
+  const svg = d3.select("#viz4-svg");
+  const tip = d3.select("#viz4-tip");
+  const root = document.getElementById("viz4");
+
+  // hatch pattern for "not rated"
+  const defs = svg.append("defs");
+  const pat = defs.append("pattern").attr("id", "viz4-hatch").attr("patternUnits", "userSpaceOnUse")
+    .attr("width", 6).attr("height", 6).attr("patternTransform", "rotate(45)");
+  pat.append("rect").attr("width", 6).attr("height", 6).attr("fill", "#f4f4f4");
+  pat.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6).attr("stroke", "#c2c2c2").attr("stroke-width", 2);
+
+  const g = svg.append("g");
+  const zipLayer = g.append("g"), boroLayer = g.append("g"), labelLayer = g.append("g");
+
+  Promise.all([
+    d3.json(DATA_DIR + "nyc_zip.geojson"),
+    d3.json(DATA_DIR + "nyc_boroughs.geojson"),
+    d3.csv(DATA_DIR + "zip_summary.csv", d3.autoType)
+  ]).then(([zips, boros, rows]) => {
+    const byZip = new Map(rows.map(r => [String(r.zip), r]));
+    // citywide averages = inspection-weighted means of the ZIP values
+    const total = d3.sum(rows, r => r.inspections);
+    for (const [key, m] of Object.entries(METRICS)) {
+      m.city = d3.sum(rows, r => r[key] * r.inspections) / total;
+      m.cityText = "City avg " + m.fmt(m.city);
+    }
+    const projection = d3.geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], zips);
+    const path = d3.geoPath(projection);
+
+    const colorFor = d => {
+      const r = byZip.get(d.properties.postalCode);
+      if (!r || r.inspections < MIN_INSPECTIONS) return "url(#viz4-hatch)";
+      const m = METRICS[metric];
+      let t = (r[metric] - m.city) / m.spread;          // -1 .. 1
+      if (!m.higherIsBetter) t = -t;                      // so that blue always = better
+      return ramp(Math.max(0, Math.min(1, (t + 1) / 2)));
+    };
+
+    const zipPaths = zipLayer.selectAll("path").data(zips.features).join("path")
+      .attr("class", "zip").attr("d", path).attr("fill", colorFor)
+      .on("pointerenter", function (event, d) { d3.select(this).classed("hover", true).raise(); showTip(event, d); })
+      .on("pointermove", (event, d) => showTip(event, d))
+      .on("pointerleave", function () { d3.select(this).classed("hover", false); tip.style("opacity", 0); });
+
+    boroLayer.selectAll("path").data(boros.features).join("path").attr("class", "boro").attr("d", path);
+    const labelPos = { "Manhattan": [-46, 0], "Brooklyn": [0, 10], "Queens": [10, 0], "Bronx": [0, -6], "Staten Island": [0, 0] };
+    const labels = labelLayer.selectAll("text").data(boros.features).join("text").attr("class", "blabel")
+      .attr("x", d => path.centroid(d)[0] + labelPos[d.properties.borough][0])
+      .attr("y", d => path.centroid(d)[1] + labelPos[d.properties.borough][1])
+      .text(d => d.properties.borough);
+
+    // ---- tooltip ----
+    function showTip(event, d) {
+      const p = d.properties, r = byZip.get(p.postalCode);
+      const name = (p.PO_NAME || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      let body;
+      if (!r) body = `<div class="muted">No initial inspections in this ZIP</div>`;
+      else {
+        const m = METRICS[metric], diff = r[metric] - m.city;
+        const better = m.higherIsBetter ? diff > 0 : diff < 0;
+        body = `<table>
+          <tr><td>Restaurants inspected</td><td>${d3.format(",")(r.restaurants)}</td></tr>
+          <tr><td>Initial inspections</td><td>${d3.format(",")(r.inspections)}</td></tr>
+          <tr><td>% scoring an A</td><td>${r.pct_A.toFixed(1)}%</td></tr>
+          <tr><td>Average score</td><td>${r.avg_score.toFixed(1)}</td></tr>
+          <tr><td>Most common cuisine</td><td>${String(r.top_cuisine).replace(/</g, "&lt;")}</td></tr></table>
+          <div class="muted" style="margin-top:4px">${r.inspections < MIN_INSPECTIONS ? "Too few inspections to rate"
+            : (better ? "Better" : "Worse") + " than city average (" + m.cityText.replace("City avg ", "") + ")"}</div>`;
+      }
+      tip.html(`<b>${p.postalCode}</b> · ${name}<div class="muted">${p.borough}</div>${body}`);
+      const box = root.getBoundingClientRect(), tw = tip.node().offsetWidth;
+      let x = event.clientX - box.left + 14, y = event.clientY - box.top + 14;
+      if (x + tw > box.width) x = event.clientX - box.left - tw - 14;
+      tip.style("left", x + "px").style("top", y + "px").style("opacity", 1);
+    }
+
+    // ---- zoom & pan ----
+    const zoom = d3.zoom().scaleExtent([1, 10]).translateExtent([[0, 0], [W, H]])
+      .on("zoom", e => {
+        g.attr("transform", e.transform);
+        labels.attr("font-size", 13 / e.transform.k).style("stroke-width", 3 / e.transform.k + "px");
+      });
+    svg.call(zoom);
+    labels.attr("font-size", 13);
+
+    function zoomTo(feature) {
+      if (!feature) return svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity);
+      const [[x0, y0], [x1, y1]] = path.bounds(feature);
+      const k = Math.min(10, 0.9 / Math.max((x1 - x0) / W, (y1 - y0) / H));
+      svg.transition().duration(700).call(zoom.transform,
+        d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+    }
+
+    // ---- borough filter ----
+    const boroSel = document.getElementById("viz4-boro");
+    boroSel.addEventListener("change", () => {
+      const b = boroSel.value;
+      zipPaths.style("opacity", d => b === "All" || d.properties.borough === b ? 1 : 0.2);
+      zoomTo(b === "All" ? null : boros.features.find(f => f.properties.borough === b));
+    });
+    document.getElementById("viz4-reset").addEventListener("click", () => {
+      boroSel.value = "All"; zipPaths.style("opacity", 1); zoomTo(null);
+    });
+
+    // ---- metric toggle + legend ----
+    function updateLegend() {
+      const m = METRICS[metric];
+      const stops = d3.range(0, 1.01, 0.1).map(t => ramp(t)).join(",");
+      document.getElementById("viz4-ramp").style.background = `linear-gradient(to right, ${stops})`;
+      const worse = m.higherIsBetter ? m.city - m.spread : m.city + m.spread;
+      const better = m.higherIsBetter ? m.city + m.spread : m.city - m.spread;
+      document.getElementById("viz4-lo").textContent = "Worse (" + (m.higherIsBetter ? "≤ " : "≥ ") + m.fmt(worse) + ")";
+      document.getElementById("viz4-mid").textContent = m.cityText;
+      document.getElementById("viz4-hi").textContent = "Better (" + (m.higherIsBetter ? "≥ " : "≤ ") + m.fmt(better) + ")";
+    }
+    root.querySelectorAll(".seg button").forEach(btn => btn.addEventListener("click", () => {
+      metric = btn.dataset.metric;
+      root.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+      // "not rated" ZIPs keep their hatch; only rated ZIPs animate to the new color
+      zipPaths.filter(d => !String(colorFor(d)).startsWith("url")).transition().duration(400).attr("fill", colorFor);
+      updateLegend();
+    }));
+    updateLegend();
+  }).catch(err => {
+    d3.select("#viz4 .map").html(`<p style="padding:16px;color:#b3261e">Could not load map data (${String(err).replace(/</g, "&lt;")}). Check that the data/ folder is next to this page.</p>`);
+  });
+}
+</script>
+</body>
+</html>

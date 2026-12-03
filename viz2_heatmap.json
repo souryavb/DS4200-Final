@@ -1,0 +1,793 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300
+    },
+    "axis": {
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "title": {
+      "fontSize": 16
+    }
+  },
+  "data": {
+    "name": "data-4b73a125ef692f4877b7f45a0e513233"
+  },
+  "mark": {
+    "type": "rect"
+  },
+  "encoding": {
+    "color": {
+      "field": "SCORE",
+      "legend": {
+        "titleLimit": 300
+      },
+      "scale": {
+        "reverse": true,
+        "scheme": "redyellowgreen"
+      },
+      "title": [
+        "Median Inspection Score",
+        "(higher = worse)"
+      ],
+      "type": "quantitative"
+    },
+    "stroke": {
+      "condition": {
+        "test": "datum.low_sample",
+        "value": "black"
+      },
+      "value": null
+    },
+    "strokeWidth": {
+      "condition": {
+        "test": "datum.low_sample",
+        "value": 2
+      },
+      "value": 0
+    },
+    "tooltip": [
+      {
+        "field": "BORO",
+        "title": "Borough",
+        "type": "nominal"
+      },
+      {
+        "field": "CUISINE DESCRIPTION",
+        "title": "Cuisine",
+        "type": "nominal"
+      },
+      {
+        "field": "SCORE",
+        "title": "Median Score",
+        "type": "quantitative"
+      },
+      {
+        "field": "n_restaurants",
+        "title": "# Inspections (sample size)",
+        "type": "quantitative"
+      }
+    ],
+    "x": {
+      "field": "BORO",
+      "title": "Borough",
+      "type": "nominal"
+    },
+    "y": {
+      "field": "CUISINE DESCRIPTION",
+      "sort": {
+        "field": "sort_key",
+        "order": "ascending"
+      },
+      "title": "Cuisine Type",
+      "type": "nominal"
+    }
+  },
+  "height": 650,
+  "params": [
+    {
+      "name": "param_7b2026da877bc883",
+      "bind": {
+        "input": "select",
+        "options": [
+          "By Score (worst to best)",
+          "Alphabetical"
+        ],
+        "name": "Sort cuisines: "
+      },
+      "value": "By Score (worst to best)"
+    }
+  ],
+  "title": [
+    "Median Inspection Score by Borough and Cuisine Type"
+  ],
+  "transform": [
+    {
+      "calculate": "param_7b2026da877bc883 == 'By Score (worst to best)' ? datum.score_rank : datum.alpha_rank",
+      "as": "sort_key"
+    }
+  ],
+  "width": 650,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-4b73a125ef692f4877b7f45a0e513233": [
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "American",
+        "SCORE": 12.0,
+        "n_restaurants": 559,
+        "low_sample": false,
+        "score_rank": 2,
+        "alpha_rank": 0
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Bakery Products/Desserts",
+        "SCORE": 13.0,
+        "n_restaurants": 191,
+        "low_sample": false,
+        "score_rank": 3,
+        "alpha_rank": 1
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Caribbean",
+        "SCORE": 17.0,
+        "n_restaurants": 221,
+        "low_sample": false,
+        "score_rank": 13,
+        "alpha_rank": 2
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Chicken",
+        "SCORE": 12.0,
+        "n_restaurants": 317,
+        "low_sample": false,
+        "score_rank": 5,
+        "alpha_rank": 3
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Chinese",
+        "SCORE": 13.0,
+        "n_restaurants": 409,
+        "low_sample": false,
+        "score_rank": 12,
+        "alpha_rank": 4
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Coffee/Tea",
+        "SCORE": 12.0,
+        "n_restaurants": 190,
+        "low_sample": false,
+        "score_rank": 4,
+        "alpha_rank": 5
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Donuts",
+        "SCORE": 11.0,
+        "n_restaurants": 191,
+        "low_sample": false,
+        "score_rank": 0,
+        "alpha_rank": 6
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Hamburgers",
+        "SCORE": 11.0,
+        "n_restaurants": 207,
+        "low_sample": false,
+        "score_rank": 1,
+        "alpha_rank": 7
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Italian",
+        "SCORE": 13.0,
+        "n_restaurants": 73,
+        "low_sample": false,
+        "score_rank": 11,
+        "alpha_rank": 8
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Japanese",
+        "SCORE": 12.0,
+        "n_restaurants": 57,
+        "low_sample": false,
+        "score_rank": 10,
+        "alpha_rank": 9
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Juice, Smoothies, Fruit Salads",
+        "SCORE": 12.5,
+        "n_restaurants": 110,
+        "low_sample": false,
+        "score_rank": 7,
+        "alpha_rank": 10
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Latin American",
+        "SCORE": 18.0,
+        "n_restaurants": 350,
+        "low_sample": false,
+        "score_rank": 14,
+        "alpha_rank": 11
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Mexican",
+        "SCORE": 13.0,
+        "n_restaurants": 275,
+        "low_sample": false,
+        "score_rank": 9,
+        "alpha_rank": 12
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Pizza",
+        "SCORE": 13.0,
+        "n_restaurants": 476,
+        "low_sample": false,
+        "score_rank": 8,
+        "alpha_rank": 13
+      },
+      {
+        "BORO": "Bronx",
+        "CUISINE DESCRIPTION": "Sandwiches",
+        "SCORE": 12.0,
+        "n_restaurants": 99,
+        "low_sample": false,
+        "score_rank": 6,
+        "alpha_rank": 14
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "American",
+        "SCORE": 12.0,
+        "n_restaurants": 1725,
+        "low_sample": false,
+        "score_rank": 2,
+        "alpha_rank": 0
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Bakery Products/Desserts",
+        "SCORE": 12.0,
+        "n_restaurants": 479,
+        "low_sample": false,
+        "score_rank": 3,
+        "alpha_rank": 1
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Caribbean",
+        "SCORE": 18.0,
+        "n_restaurants": 640,
+        "low_sample": false,
+        "score_rank": 13,
+        "alpha_rank": 2
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Chicken",
+        "SCORE": 12.0,
+        "n_restaurants": 418,
+        "low_sample": false,
+        "score_rank": 5,
+        "alpha_rank": 3
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Chinese",
+        "SCORE": 13.0,
+        "n_restaurants": 1131,
+        "low_sample": false,
+        "score_rank": 12,
+        "alpha_rank": 4
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Coffee/Tea",
+        "SCORE": 12.0,
+        "n_restaurants": 1255,
+        "low_sample": false,
+        "score_rank": 4,
+        "alpha_rank": 5
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Donuts",
+        "SCORE": 10.0,
+        "n_restaurants": 334,
+        "low_sample": false,
+        "score_rank": 0,
+        "alpha_rank": 6
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Hamburgers",
+        "SCORE": 9.0,
+        "n_restaurants": 273,
+        "low_sample": false,
+        "score_rank": 1,
+        "alpha_rank": 7
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Italian",
+        "SCORE": 12.0,
+        "n_restaurants": 284,
+        "low_sample": false,
+        "score_rank": 11,
+        "alpha_rank": 8
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Japanese",
+        "SCORE": 13.0,
+        "n_restaurants": 392,
+        "low_sample": false,
+        "score_rank": 10,
+        "alpha_rank": 9
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Juice, Smoothies, Fruit Salads",
+        "SCORE": 12.0,
+        "n_restaurants": 246,
+        "low_sample": false,
+        "score_rank": 7,
+        "alpha_rank": 10
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Latin American",
+        "SCORE": 16.0,
+        "n_restaurants": 429,
+        "low_sample": false,
+        "score_rank": 14,
+        "alpha_rank": 11
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Mexican",
+        "SCORE": 13.0,
+        "n_restaurants": 561,
+        "low_sample": false,
+        "score_rank": 9,
+        "alpha_rank": 12
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Pizza",
+        "SCORE": 13.0,
+        "n_restaurants": 784,
+        "low_sample": false,
+        "score_rank": 8,
+        "alpha_rank": 13
+      },
+      {
+        "BORO": "Brooklyn",
+        "CUISINE DESCRIPTION": "Sandwiches",
+        "SCORE": 12.0,
+        "n_restaurants": 180,
+        "low_sample": false,
+        "score_rank": 6,
+        "alpha_rank": 14
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "American",
+        "SCORE": 12.0,
+        "n_restaurants": 3926,
+        "low_sample": false,
+        "score_rank": 2,
+        "alpha_rank": 0
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Bakery Products/Desserts",
+        "SCORE": 12.0,
+        "n_restaurants": 629,
+        "low_sample": false,
+        "score_rank": 3,
+        "alpha_rank": 1
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Caribbean",
+        "SCORE": 19.5,
+        "n_restaurants": 92,
+        "low_sample": false,
+        "score_rank": 13,
+        "alpha_rank": 2
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Chicken",
+        "SCORE": 12.0,
+        "n_restaurants": 274,
+        "low_sample": false,
+        "score_rank": 5,
+        "alpha_rank": 3
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Chinese",
+        "SCORE": 21.0,
+        "n_restaurants": 893,
+        "low_sample": false,
+        "score_rank": 12,
+        "alpha_rank": 4
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Coffee/Tea",
+        "SCORE": 12.0,
+        "n_restaurants": 2152,
+        "low_sample": false,
+        "score_rank": 4,
+        "alpha_rank": 5
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Donuts",
+        "SCORE": 10.0,
+        "n_restaurants": 389,
+        "low_sample": false,
+        "score_rank": 0,
+        "alpha_rank": 6
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Hamburgers",
+        "SCORE": 11.0,
+        "n_restaurants": 295,
+        "low_sample": false,
+        "score_rank": 1,
+        "alpha_rank": 7
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Italian",
+        "SCORE": 13.0,
+        "n_restaurants": 912,
+        "low_sample": false,
+        "score_rank": 11,
+        "alpha_rank": 8
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Japanese",
+        "SCORE": 13.0,
+        "n_restaurants": 809,
+        "low_sample": false,
+        "score_rank": 10,
+        "alpha_rank": 9
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Juice, Smoothies, Fruit Salads",
+        "SCORE": 12.0,
+        "n_restaurants": 388,
+        "low_sample": false,
+        "score_rank": 7,
+        "alpha_rank": 10
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Latin American",
+        "SCORE": 17.0,
+        "n_restaurants": 339,
+        "low_sample": false,
+        "score_rank": 14,
+        "alpha_rank": 11
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Mexican",
+        "SCORE": 13.0,
+        "n_restaurants": 488,
+        "low_sample": false,
+        "score_rank": 9,
+        "alpha_rank": 12
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Pizza",
+        "SCORE": 13.0,
+        "n_restaurants": 797,
+        "low_sample": false,
+        "score_rank": 8,
+        "alpha_rank": 13
+      },
+      {
+        "BORO": "Manhattan",
+        "CUISINE DESCRIPTION": "Sandwiches",
+        "SCORE": 12.0,
+        "n_restaurants": 401,
+        "low_sample": false,
+        "score_rank": 6,
+        "alpha_rank": 14
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "American",
+        "SCORE": 12.0,
+        "n_restaurants": 1433,
+        "low_sample": false,
+        "score_rank": 2,
+        "alpha_rank": 0
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Bakery Products/Desserts",
+        "SCORE": 13.0,
+        "n_restaurants": 619,
+        "low_sample": false,
+        "score_rank": 3,
+        "alpha_rank": 1
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Caribbean",
+        "SCORE": 20.0,
+        "n_restaurants": 452,
+        "low_sample": false,
+        "score_rank": 13,
+        "alpha_rank": 2
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Chicken",
+        "SCORE": 13.0,
+        "n_restaurants": 352,
+        "low_sample": false,
+        "score_rank": 5,
+        "alpha_rank": 3
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Chinese",
+        "SCORE": 20.0,
+        "n_restaurants": 1263,
+        "low_sample": false,
+        "score_rank": 12,
+        "alpha_rank": 4
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Coffee/Tea",
+        "SCORE": 12.0,
+        "n_restaurants": 648,
+        "low_sample": false,
+        "score_rank": 4,
+        "alpha_rank": 5
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Donuts",
+        "SCORE": 10.0,
+        "n_restaurants": 355,
+        "low_sample": false,
+        "score_rank": 0,
+        "alpha_rank": 6
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Hamburgers",
+        "SCORE": 10.0,
+        "n_restaurants": 285,
+        "low_sample": false,
+        "score_rank": 1,
+        "alpha_rank": 7
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Italian",
+        "SCORE": 13.0,
+        "n_restaurants": 169,
+        "low_sample": false,
+        "score_rank": 11,
+        "alpha_rank": 8
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Japanese",
+        "SCORE": 13.0,
+        "n_restaurants": 295,
+        "low_sample": false,
+        "score_rank": 10,
+        "alpha_rank": 9
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Juice, Smoothies, Fruit Salads",
+        "SCORE": 12.0,
+        "n_restaurants": 202,
+        "low_sample": false,
+        "score_rank": 7,
+        "alpha_rank": 10
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Latin American",
+        "SCORE": 21.0,
+        "n_restaurants": 941,
+        "low_sample": false,
+        "score_rank": 14,
+        "alpha_rank": 11
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Mexican",
+        "SCORE": 15.0,
+        "n_restaurants": 448,
+        "low_sample": false,
+        "score_rank": 9,
+        "alpha_rank": 12
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Pizza",
+        "SCORE": 13.0,
+        "n_restaurants": 662,
+        "low_sample": false,
+        "score_rank": 8,
+        "alpha_rank": 13
+      },
+      {
+        "BORO": "Queens",
+        "CUISINE DESCRIPTION": "Sandwiches",
+        "SCORE": 12.0,
+        "n_restaurants": 230,
+        "low_sample": false,
+        "score_rank": 6,
+        "alpha_rank": 14
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "American",
+        "SCORE": 13.0,
+        "n_restaurants": 270,
+        "low_sample": false,
+        "score_rank": 2,
+        "alpha_rank": 0
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Bakery Products/Desserts",
+        "SCORE": 12.0,
+        "n_restaurants": 70,
+        "low_sample": false,
+        "score_rank": 3,
+        "alpha_rank": 1
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Caribbean",
+        "SCORE": 5.0,
+        "n_restaurants": 3,
+        "low_sample": false,
+        "score_rank": 13,
+        "alpha_rank": 2
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Chicken",
+        "SCORE": 13.0,
+        "n_restaurants": 39,
+        "low_sample": false,
+        "score_rank": 5,
+        "alpha_rank": 3
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Chinese",
+        "SCORE": 18.0,
+        "n_restaurants": 134,
+        "low_sample": false,
+        "score_rank": 12,
+        "alpha_rank": 4
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Coffee/Tea",
+        "SCORE": 12.0,
+        "n_restaurants": 107,
+        "low_sample": false,
+        "score_rank": 4,
+        "alpha_rank": 5
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Donuts",
+        "SCORE": 11.0,
+        "n_restaurants": 96,
+        "low_sample": false,
+        "score_rank": 0,
+        "alpha_rank": 6
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Hamburgers",
+        "SCORE": 12.0,
+        "n_restaurants": 47,
+        "low_sample": false,
+        "score_rank": 1,
+        "alpha_rank": 7
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Italian",
+        "SCORE": 13.0,
+        "n_restaurants": 106,
+        "low_sample": false,
+        "score_rank": 11,
+        "alpha_rank": 8
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Japanese",
+        "SCORE": 19.0,
+        "n_restaurants": 72,
+        "low_sample": false,
+        "score_rank": 10,
+        "alpha_rank": 9
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Juice, Smoothies, Fruit Salads",
+        "SCORE": 15.0,
+        "n_restaurants": 39,
+        "low_sample": false,
+        "score_rank": 7,
+        "alpha_rank": 10
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Latin American",
+        "SCORE": 22.5,
+        "n_restaurants": 18,
+        "low_sample": false,
+        "score_rank": 14,
+        "alpha_rank": 11
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Mexican",
+        "SCORE": 16.5,
+        "n_restaurants": 84,
+        "low_sample": false,
+        "score_rank": 9,
+        "alpha_rank": 12
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Pizza",
+        "SCORE": 17.0,
+        "n_restaurants": 168,
+        "low_sample": false,
+        "score_rank": 8,
+        "alpha_rank": 13
+      },
+      {
+        "BORO": "Staten Island",
+        "CUISINE DESCRIPTION": "Sandwiches",
+        "SCORE": 12.0,
+        "n_restaurants": 48,
+        "low_sample": false,
+        "score_rank": 6,
+        "alpha_rank": 14
+      }
+    ]
+  }
+}
