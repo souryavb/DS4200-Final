@@ -2,90 +2,267 @@
   "config": {
     "view": {
       "continuousWidth": 300,
-      "continuousHeight": 300
+      "continuousHeight": 300,
+      "stroke": null
     },
     "axis": {
       "labelFontSize": 13,
       "titleFontSize": 14
     },
     "title": {
-      "fontSize": 16
+      "fontSize": 16,
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 12
     }
   },
-  "data": {
-    "name": "data-4b73a125ef692f4877b7f45a0e513233"
-  },
-  "mark": {
-    "type": "rect"
-  },
-  "encoding": {
-    "color": {
-      "field": "SCORE",
-      "legend": {
-        "titleLimit": 300
+  "layer": [
+    {
+      "mark": {
+        "type": "rect"
       },
-      "scale": {
-        "reverse": true,
-        "scheme": "redyellowgreen"
+      "encoding": {
+        "color": {
+          "field": "SCORE",
+          "legend": {
+            "gradientLength": 220,
+            "orient": "right",
+            "titleLimit": 300
+          },
+          "scale": {
+            "clamp": true,
+            "domain": [
+              5.0,
+              9.0,
+              13,
+              17.0,
+              21.0
+            ],
+            "range": [
+              "#1757ac",
+              "#84b9f3",
+              "#efefef",
+              "#ec8a85",
+              "#b3261e"
+            ]
+          },
+          "title": [
+            "Median inspection score",
+            "(lower = better, 13 = A cutoff)"
+          ],
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "BORO",
+            "title": "Borough",
+            "type": "nominal"
+          },
+          {
+            "field": "CUISINE DESCRIPTION",
+            "title": "Cuisine",
+            "type": "nominal"
+          },
+          {
+            "field": "SCORE",
+            "title": "Median Score",
+            "type": "quantitative"
+          },
+          {
+            "field": "n_restaurants",
+            "title": "# Inspections (sample size)",
+            "type": "quantitative"
+          },
+          {
+            "field": "note",
+            "title": "Note",
+            "type": "nominal"
+          }
+        ],
+        "x": {
+          "axis": {
+            "labelAngle": 0
+          },
+          "field": "BORO",
+          "title": "Borough",
+          "type": "nominal"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 260
+          },
+          "field": "CUISINE DESCRIPTION",
+          "sort": {
+            "field": "sort_key",
+            "op": "min",
+            "order": "ascending"
+          },
+          "title": "Cuisine Type",
+          "type": "nominal"
+        }
       },
-      "title": [
-        "Median Inspection Score",
-        "(higher = worse)"
-      ],
-      "type": "quantitative"
+      "transform": [
+        {
+          "filter": "!datum.low_sample"
+        }
+      ]
     },
-    "stroke": {
-      "condition": {
-        "test": "datum.low_sample",
-        "value": "black"
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "#9c9c9c",
+        "strokeDash": [
+          3,
+          3
+        ],
+        "strokeWidth": 1
       },
-      "value": null
+      "encoding": {
+        "color": {
+          "field": "rating",
+          "legend": {
+            "labelLimit": 220,
+            "orient": "right",
+            "symbolStrokeColor": "#9c9c9c",
+            "symbolType": "square",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Under 30 inspections (not rated)"
+            ],
+            "range": [
+              "#eeeeee"
+            ]
+          },
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "BORO",
+            "title": "Borough",
+            "type": "nominal"
+          },
+          {
+            "field": "CUISINE DESCRIPTION",
+            "title": "Cuisine",
+            "type": "nominal"
+          },
+          {
+            "field": "SCORE",
+            "title": "Median Score",
+            "type": "quantitative"
+          },
+          {
+            "field": "n_restaurants",
+            "title": "# Inspections (sample size)",
+            "type": "quantitative"
+          },
+          {
+            "field": "note",
+            "title": "Note",
+            "type": "nominal"
+          }
+        ],
+        "x": {
+          "axis": {
+            "labelAngle": 0
+          },
+          "field": "BORO",
+          "title": "Borough",
+          "type": "nominal"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 260
+          },
+          "field": "CUISINE DESCRIPTION",
+          "sort": {
+            "field": "sort_key",
+            "op": "min",
+            "order": "ascending"
+          },
+          "title": "Cuisine Type",
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.low_sample"
+        }
+      ]
     },
-    "strokeWidth": {
-      "condition": {
-        "test": "datum.low_sample",
-        "value": 2
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 12
       },
-      "value": 0
-    },
-    "tooltip": [
-      {
-        "field": "BORO",
-        "title": "Borough",
-        "type": "nominal"
-      },
-      {
-        "field": "CUISINE DESCRIPTION",
-        "title": "Cuisine",
-        "type": "nominal"
-      },
-      {
-        "field": "SCORE",
-        "title": "Median Score",
-        "type": "quantitative"
-      },
-      {
-        "field": "n_restaurants",
-        "title": "# Inspections (sample size)",
-        "type": "quantitative"
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "!datum.low_sample && abs(datum.SCORE - 13) > 4.4",
+            "value": "white"
+          },
+          "value": "#191919"
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "BORO",
+            "title": "Borough",
+            "type": "nominal"
+          },
+          {
+            "field": "CUISINE DESCRIPTION",
+            "title": "Cuisine",
+            "type": "nominal"
+          },
+          {
+            "field": "SCORE",
+            "title": "Median Score",
+            "type": "quantitative"
+          },
+          {
+            "field": "n_restaurants",
+            "title": "# Inspections (sample size)",
+            "type": "quantitative"
+          },
+          {
+            "field": "note",
+            "title": "Note",
+            "type": "nominal"
+          }
+        ],
+        "x": {
+          "axis": {
+            "labelAngle": 0
+          },
+          "field": "BORO",
+          "title": "Borough",
+          "type": "nominal"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 260
+          },
+          "field": "CUISINE DESCRIPTION",
+          "sort": {
+            "field": "sort_key",
+            "op": "min",
+            "order": "ascending"
+          },
+          "title": "Cuisine Type",
+          "type": "nominal"
+        }
       }
-    ],
-    "x": {
-      "field": "BORO",
-      "title": "Borough",
-      "type": "nominal"
-    },
-    "y": {
-      "field": "CUISINE DESCRIPTION",
-      "sort": {
-        "field": "sort_key",
-        "order": "ascending"
-      },
-      "title": "Cuisine Type",
-      "type": "nominal"
     }
+  ],
+  "data": {
+    "name": "data-6298694f84b43731d330526de01667da"
   },
-  "height": 650,
+  "height": 600,
   "params": [
     {
       "name": "param_7b2026da877bc883",
@@ -100,19 +277,41 @@
       "value": "By Score (worst to best)"
     }
   ],
-  "title": [
-    "Median Inspection Score by Borough and Cuisine Type"
-  ],
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  },
+  "title": {
+    "text": "Median Inspection Score by Borough and Cuisine Type",
+    "anchor": "start",
+    "subtitle": [
+      "Blue = better than the grade A cutoff, red = worse (same colors as the ZIP code map).",
+      "Gray cells are based on fewer than 30 inspections and are not rated."
+    ]
+  },
   "transform": [
     {
       "calculate": "param_7b2026da877bc883 == 'By Score (worst to best)' ? datum.score_rank : datum.alpha_rank",
       "as": "sort_key"
+    },
+    {
+      "calculate": "'Under 30 inspections (not rated)'",
+      "as": "rating"
+    },
+    {
+      "calculate": "datum.low_sample ? 'n = ' + datum.n_restaurants : format(datum.SCORE, '.1~f')",
+      "as": "label"
+    },
+    {
+      "calculate": "datum.low_sample ? 'Only ' + datum.n_restaurants + ' inspections: too few to rate reliably' : ''",
+      "as": "note"
     }
   ],
-  "width": 650,
+  "width": 500,
   "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
   "datasets": {
-    "data-4b73a125ef692f4877b7f45a0e513233": [
+    "data-6298694f84b43731d330526de01667da": [
       {
         "BORO": "Bronx",
         "CUISINE DESCRIPTION": "American",
@@ -137,7 +336,7 @@
         "SCORE": 17.0,
         "n_restaurants": 221,
         "low_sample": false,
-        "score_rank": 13,
+        "score_rank": 12,
         "alpha_rank": 2
       },
       {
@@ -146,7 +345,7 @@
         "SCORE": 12.0,
         "n_restaurants": 317,
         "low_sample": false,
-        "score_rank": 5,
+        "score_rank": 4,
         "alpha_rank": 3
       },
       {
@@ -155,7 +354,7 @@
         "SCORE": 13.0,
         "n_restaurants": 409,
         "low_sample": false,
-        "score_rank": 12,
+        "score_rank": 13,
         "alpha_rank": 4
       },
       {
@@ -164,7 +363,7 @@
         "SCORE": 12.0,
         "n_restaurants": 190,
         "low_sample": false,
-        "score_rank": 4,
+        "score_rank": 5,
         "alpha_rank": 5
       },
       {
@@ -191,7 +390,7 @@
         "SCORE": 13.0,
         "n_restaurants": 73,
         "low_sample": false,
-        "score_rank": 11,
+        "score_rank": 8,
         "alpha_rank": 8
       },
       {
@@ -200,7 +399,7 @@
         "SCORE": 12.0,
         "n_restaurants": 57,
         "low_sample": false,
-        "score_rank": 10,
+        "score_rank": 9,
         "alpha_rank": 9
       },
       {
@@ -209,7 +408,7 @@
         "SCORE": 12.5,
         "n_restaurants": 110,
         "low_sample": false,
-        "score_rank": 7,
+        "score_rank": 6,
         "alpha_rank": 10
       },
       {
@@ -227,7 +426,7 @@
         "SCORE": 13.0,
         "n_restaurants": 275,
         "low_sample": false,
-        "score_rank": 9,
+        "score_rank": 10,
         "alpha_rank": 12
       },
       {
@@ -236,7 +435,7 @@
         "SCORE": 13.0,
         "n_restaurants": 476,
         "low_sample": false,
-        "score_rank": 8,
+        "score_rank": 11,
         "alpha_rank": 13
       },
       {
@@ -245,7 +444,7 @@
         "SCORE": 12.0,
         "n_restaurants": 99,
         "low_sample": false,
-        "score_rank": 6,
+        "score_rank": 7,
         "alpha_rank": 14
       },
       {
@@ -272,7 +471,7 @@
         "SCORE": 18.0,
         "n_restaurants": 640,
         "low_sample": false,
-        "score_rank": 13,
+        "score_rank": 12,
         "alpha_rank": 2
       },
       {
@@ -281,7 +480,7 @@
         "SCORE": 12.0,
         "n_restaurants": 418,
         "low_sample": false,
-        "score_rank": 5,
+        "score_rank": 4,
         "alpha_rank": 3
       },
       {
@@ -290,7 +489,7 @@
         "SCORE": 13.0,
         "n_restaurants": 1131,
         "low_sample": false,
-        "score_rank": 12,
+        "score_rank": 13,
         "alpha_rank": 4
       },
       {
@@ -299,7 +498,7 @@
         "SCORE": 12.0,
         "n_restaurants": 1255,
         "low_sample": false,
-        "score_rank": 4,
+        "score_rank": 5,
         "alpha_rank": 5
       },
       {
@@ -326,7 +525,7 @@
         "SCORE": 12.0,
         "n_restaurants": 284,
         "low_sample": false,
-        "score_rank": 11,
+        "score_rank": 8,
         "alpha_rank": 8
       },
       {
@@ -335,7 +534,7 @@
         "SCORE": 13.0,
         "n_restaurants": 392,
         "low_sample": false,
-        "score_rank": 10,
+        "score_rank": 9,
         "alpha_rank": 9
       },
       {
@@ -344,7 +543,7 @@
         "SCORE": 12.0,
         "n_restaurants": 246,
         "low_sample": false,
-        "score_rank": 7,
+        "score_rank": 6,
         "alpha_rank": 10
       },
       {
@@ -362,7 +561,7 @@
         "SCORE": 13.0,
         "n_restaurants": 561,
         "low_sample": false,
-        "score_rank": 9,
+        "score_rank": 10,
         "alpha_rank": 12
       },
       {
@@ -371,7 +570,7 @@
         "SCORE": 13.0,
         "n_restaurants": 784,
         "low_sample": false,
-        "score_rank": 8,
+        "score_rank": 11,
         "alpha_rank": 13
       },
       {
@@ -380,7 +579,7 @@
         "SCORE": 12.0,
         "n_restaurants": 180,
         "low_sample": false,
-        "score_rank": 6,
+        "score_rank": 7,
         "alpha_rank": 14
       },
       {
@@ -407,7 +606,7 @@
         "SCORE": 19.5,
         "n_restaurants": 92,
         "low_sample": false,
-        "score_rank": 13,
+        "score_rank": 12,
         "alpha_rank": 2
       },
       {
@@ -416,7 +615,7 @@
         "SCORE": 12.0,
         "n_restaurants": 274,
         "low_sample": false,
-        "score_rank": 5,
+        "score_rank": 4,
         "alpha_rank": 3
       },
       {
@@ -425,7 +624,7 @@
         "SCORE": 21.0,
         "n_restaurants": 893,
         "low_sample": false,
-        "score_rank": 12,
+        "score_rank": 13,
         "alpha_rank": 4
       },
       {
@@ -434,7 +633,7 @@
         "SCORE": 12.0,
         "n_restaurants": 2152,
         "low_sample": false,
-        "score_rank": 4,
+        "score_rank": 5,
         "alpha_rank": 5
       },
       {
@@ -461,7 +660,7 @@
         "SCORE": 13.0,
         "n_restaurants": 912,
         "low_sample": false,
-        "score_rank": 11,
+        "score_rank": 8,
         "alpha_rank": 8
       },
       {
@@ -470,7 +669,7 @@
         "SCORE": 13.0,
         "n_restaurants": 809,
         "low_sample": false,
-        "score_rank": 10,
+        "score_rank": 9,
         "alpha_rank": 9
       },
       {
@@ -479,7 +678,7 @@
         "SCORE": 12.0,
         "n_restaurants": 388,
         "low_sample": false,
-        "score_rank": 7,
+        "score_rank": 6,
         "alpha_rank": 10
       },
       {
@@ -497,7 +696,7 @@
         "SCORE": 13.0,
         "n_restaurants": 488,
         "low_sample": false,
-        "score_rank": 9,
+        "score_rank": 10,
         "alpha_rank": 12
       },
       {
@@ -506,7 +705,7 @@
         "SCORE": 13.0,
         "n_restaurants": 797,
         "low_sample": false,
-        "score_rank": 8,
+        "score_rank": 11,
         "alpha_rank": 13
       },
       {
@@ -515,7 +714,7 @@
         "SCORE": 12.0,
         "n_restaurants": 401,
         "low_sample": false,
-        "score_rank": 6,
+        "score_rank": 7,
         "alpha_rank": 14
       },
       {
@@ -542,7 +741,7 @@
         "SCORE": 20.0,
         "n_restaurants": 452,
         "low_sample": false,
-        "score_rank": 13,
+        "score_rank": 12,
         "alpha_rank": 2
       },
       {
@@ -551,7 +750,7 @@
         "SCORE": 13.0,
         "n_restaurants": 352,
         "low_sample": false,
-        "score_rank": 5,
+        "score_rank": 4,
         "alpha_rank": 3
       },
       {
@@ -560,7 +759,7 @@
         "SCORE": 20.0,
         "n_restaurants": 1263,
         "low_sample": false,
-        "score_rank": 12,
+        "score_rank": 13,
         "alpha_rank": 4
       },
       {
@@ -569,7 +768,7 @@
         "SCORE": 12.0,
         "n_restaurants": 648,
         "low_sample": false,
-        "score_rank": 4,
+        "score_rank": 5,
         "alpha_rank": 5
       },
       {
@@ -596,7 +795,7 @@
         "SCORE": 13.0,
         "n_restaurants": 169,
         "low_sample": false,
-        "score_rank": 11,
+        "score_rank": 8,
         "alpha_rank": 8
       },
       {
@@ -605,7 +804,7 @@
         "SCORE": 13.0,
         "n_restaurants": 295,
         "low_sample": false,
-        "score_rank": 10,
+        "score_rank": 9,
         "alpha_rank": 9
       },
       {
@@ -614,7 +813,7 @@
         "SCORE": 12.0,
         "n_restaurants": 202,
         "low_sample": false,
-        "score_rank": 7,
+        "score_rank": 6,
         "alpha_rank": 10
       },
       {
@@ -632,7 +831,7 @@
         "SCORE": 15.0,
         "n_restaurants": 448,
         "low_sample": false,
-        "score_rank": 9,
+        "score_rank": 10,
         "alpha_rank": 12
       },
       {
@@ -641,7 +840,7 @@
         "SCORE": 13.0,
         "n_restaurants": 662,
         "low_sample": false,
-        "score_rank": 8,
+        "score_rank": 11,
         "alpha_rank": 13
       },
       {
@@ -650,7 +849,7 @@
         "SCORE": 12.0,
         "n_restaurants": 230,
         "low_sample": false,
-        "score_rank": 6,
+        "score_rank": 7,
         "alpha_rank": 14
       },
       {
@@ -676,8 +875,8 @@
         "CUISINE DESCRIPTION": "Caribbean",
         "SCORE": 5.0,
         "n_restaurants": 3,
-        "low_sample": false,
-        "score_rank": 13,
+        "low_sample": true,
+        "score_rank": 12,
         "alpha_rank": 2
       },
       {
@@ -686,7 +885,7 @@
         "SCORE": 13.0,
         "n_restaurants": 39,
         "low_sample": false,
-        "score_rank": 5,
+        "score_rank": 4,
         "alpha_rank": 3
       },
       {
@@ -695,7 +894,7 @@
         "SCORE": 18.0,
         "n_restaurants": 134,
         "low_sample": false,
-        "score_rank": 12,
+        "score_rank": 13,
         "alpha_rank": 4
       },
       {
@@ -704,7 +903,7 @@
         "SCORE": 12.0,
         "n_restaurants": 107,
         "low_sample": false,
-        "score_rank": 4,
+        "score_rank": 5,
         "alpha_rank": 5
       },
       {
@@ -731,7 +930,7 @@
         "SCORE": 13.0,
         "n_restaurants": 106,
         "low_sample": false,
-        "score_rank": 11,
+        "score_rank": 8,
         "alpha_rank": 8
       },
       {
@@ -740,7 +939,7 @@
         "SCORE": 19.0,
         "n_restaurants": 72,
         "low_sample": false,
-        "score_rank": 10,
+        "score_rank": 9,
         "alpha_rank": 9
       },
       {
@@ -749,7 +948,7 @@
         "SCORE": 15.0,
         "n_restaurants": 39,
         "low_sample": false,
-        "score_rank": 7,
+        "score_rank": 6,
         "alpha_rank": 10
       },
       {
@@ -757,7 +956,7 @@
         "CUISINE DESCRIPTION": "Latin American",
         "SCORE": 22.5,
         "n_restaurants": 18,
-        "low_sample": false,
+        "low_sample": true,
         "score_rank": 14,
         "alpha_rank": 11
       },
@@ -767,7 +966,7 @@
         "SCORE": 16.5,
         "n_restaurants": 84,
         "low_sample": false,
-        "score_rank": 9,
+        "score_rank": 10,
         "alpha_rank": 12
       },
       {
@@ -776,7 +975,7 @@
         "SCORE": 17.0,
         "n_restaurants": 168,
         "low_sample": false,
-        "score_rank": 8,
+        "score_rank": 11,
         "alpha_rank": 13
       },
       {
@@ -785,7 +984,7 @@
         "SCORE": 12.0,
         "n_restaurants": 48,
         "low_sample": false,
-        "score_rank": 6,
+        "score_rank": 7,
         "alpha_rank": 14
       }
     ]
